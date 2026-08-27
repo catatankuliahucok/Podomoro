@@ -1,0 +1,6 @@
+{
+  "name": "Podomoro",
+  "description": "Aplikasi Pomodoro & Manajemen Tugas Produktivitas (PWA & Offline Capable)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

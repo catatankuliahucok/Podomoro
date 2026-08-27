@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad512" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141B2D" />
+      <stop offset="100%" stop-color="#0A0D14" />
+    </linearGradient>
+    <linearGradient id="coralGrad512" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7F6E" />
+      <stop offset="50%" stop-color="#FF6D5A" />
+      <stop offset="100%" stop-color="#EA4B71" />
+    </linearGradient>
+    <linearGradient id="leafGrad512" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+    <filter id="glow512" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="20" stdDeviation="30" flood-color="#FF6D5A" flood-opacity="0.5" />
+    </filter>
+  </defs>
+
+  <!-- Background Rounded Rect -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad512)" stroke="#283248" stroke-width="8" />
+
+  <!-- Outer Dial Track -->
+  <circle cx="256" cy="275" r="145" fill="none" stroke="#283248" stroke-width="16" stroke-dasharray="10 16" opacity="0.6" />
+
+  <!-- Tomato / Focus Core Shape -->
+  <g filter="url(#glow512)">
+    <circle cx="256" cy="280" r="120" fill="url(#coralGrad512)" />
+  </g>
+
+  <!-- Tomato Leaves / Stem -->
+  <path d="M256 170 C248 138 224 122 202 128 C208 150 224 165 250 170 Z" fill="url(#leafGrad512)" />
+  <path d="M256 170 C264 138 288 122 310 128 C304 150 288 165 262 170 Z" fill="url(#leafGrad512)" />
+  <path d="M256 165 C253 145 256 118 266 102 C261 124 259 145 256 165 Z" fill="#059669" />
+
+  <!-- Inner Timer Display Lines & Arc -->
+  <circle cx="256" cy="280" r="85" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-dasharray="160 100" stroke-linecap="round" opacity="0.85" />
+  
+  <!-- Monospace Play Icon in Center -->
+  <polygon points="242,250 282,280 242,310" fill="#FFFFFF" />
+
+  <!-- Live Pulse Dot -->
+  <circle cx="355" cy="195" r="12" fill="#24C789" />
+</svg>

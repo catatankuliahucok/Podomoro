@@ -1,0 +1,55 @@
+{
+  "name": "Podomoro - Pomodoro & Task Manager",
+  "short_name": "Podomoro",
+  "description": "Aplikasi produktivitas berbasis teknik Pomodoro dan manajemen tugas yang dapat diinstal dan berjalan 100% offline tanpa internet.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0A0D14",
+  "theme_color": "#FF6D5A",
+  "categories": ["productivity", "utilities", "lifestyle"],
+  "icons": [
+    {
+      "src": "/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Mulai Timer Fokus",
+      "short_name": "Timer",
+      "description": "Buka timer Pomodoro untuk langsung fokus kerja",
+      "url": "/?mode=pomodoro",
+      "icons": [{ "src": "/icon-192.svg", "sizes": "192x192" }]
+    },
+    {
+      "name": "Daftar Tugas",
+      "short_name": "Tugas",
+      "description": "Buka daftar antrean tugas",
+      "url": "/?tab=tasks",
+      "icons": [{ "src": "/icon-192.svg", "sizes": "192x192" }]
+    },
+    {
+      "name": "Statistik & Telemetri",
+      "short_name": "Statistik",
+      "description": "Lihat analitik produktivitas dan streak",
+      "url": "/?tab=analytics",
+      "icons": [{ "src": "/icon-192.svg", "sizes": "192x192" }]
+    }
+  ]
+}
