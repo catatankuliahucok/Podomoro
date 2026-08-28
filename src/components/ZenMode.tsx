@@ -9,7 +9,9 @@ import {
   VolumeX,
   Sparkles,
   Terminal,
-  Cpu
+  Cpu,
+  Zap,
+  Activity
 } from 'lucide-react';
 import { AmbientSoundType, ColorTheme, Language, Task, TimerMode } from '../types';
 import { translations } from '../utils/translations';
@@ -55,17 +57,24 @@ export const ZenMode: React.FC<ZenModeProps> = ({
     return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
   };
 
+  const formattedTime = formatTime(timeLeft);
+
   const progress = totalTime > 0 ? ((totalTime - timeLeft) / totalTime) * 100 : 0;
 
+  const modeColor = mode === 'pomodoro' ? '#00f0ff' : mode === 'shortBreak' ? '#00ff88' : '#d946ef';
+
   return (
-    <div className="fixed inset-0 z-50 bg-[#0A0D14] canvas-grid-dark text-white flex flex-col justify-between p-6 sm:p-12 select-none animate-in fade-in duration-300">
+    <div className="fixed inset-0 z-50 bg-[#02050c] cyber-scanlines text-white flex flex-col justify-between p-6 sm:p-12 select-none animate-in fade-in duration-300">
+      {/* Background Neural Grid */}
+      <div className="absolute inset-0 bg-[radial-gradient(#00f0ff_1px,transparent_1px)] [background-size:32px_32px] opacity-10 pointer-events-none" />
+
       {/* Top Header Controls */}
       <div className="flex items-center justify-between z-10">
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#141B2D] border border-[#283248] shadow-lg">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#FF6D5A] animate-pulse" />
-            <span className="font-mono font-bold text-xs tracking-wider uppercase text-slate-300">
-              {mode === 'pomodoro' ? t.pomodoro : mode === 'shortBreak' ? t.shortBreak : t.longBreak} • EXECUTION MODE
+          <div className="flex items-center gap-2 px-3 py-1.5 bg-[#050a16] border border-[#13274f] shadow-lg hud-card">
+            <span className="w-2.5 h-2.5 rounded-full shadow-[0_0_8px_currentColor]" style={{ backgroundColor: modeColor, color: modeColor }} />
+            <span className="font-techmono font-bold text-xs tracking-wider uppercase text-slate-300">
+              {mode === 'pomodoro' ? 'NEURAL FOCUS' : mode === 'shortBreak' ? 'SYNAPTIC RECHARGE' : 'DEEP SLEEP'} // APPARATUS ACTIVE
             </span>
           </div>
         </div>
@@ -74,10 +83,10 @@ export const ZenMode: React.FC<ZenModeProps> = ({
           {/* Ambient quick toggle */}
           <button
             onClick={onToggleAmbient}
-            className={`p-3 rounded-2xl border transition-all cursor-pointer ${
+            className={`p-3 border transition-all cursor-pointer hud-chamfer-btn ${
               ambientSound !== 'none'
-                ? 'bg-[#24C789]/20 text-[#24C789] border-[#24C789]/40'
-                : 'bg-[#141B2D] text-slate-400 border-[#283248] hover:text-white hover:border-slate-500'
+                ? 'bg-[#00ff88]/20 text-[#00ff88] border-[#00ff88]/50 shadow-[0_0_12px_rgba(0,255,136,0.4)]'
+                : 'bg-[#050a16] text-slate-400 border-[#13274f] hover:text-white hover:border-[#00f0ff]/40'
             }`}
             title="Toggle Ambient Audio"
           >
@@ -87,43 +96,50 @@ export const ZenMode: React.FC<ZenModeProps> = ({
           {/* Exit Zen Mode */}
           <button
             onClick={onExit}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#141B2D] hover:bg-[#1F2942] text-slate-300 hover:text-white border border-[#283248] text-xs font-mono font-bold transition-colors cursor-pointer"
-            title="Keluar (Esc)"
+            className="flex items-center gap-2 px-4 py-2 bg-[#050a16] hover:bg-[#00f0ff]/10 text-slate-300 hover:text-[#00f0ff] border border-[#13274f] hover:border-[#00f0ff] text-xs font-orbitron font-bold transition-colors cursor-pointer hud-chamfer-btn"
+            title="Disengage Zen Mode (Esc)"
           >
-            <Minimize2 className="w-4 h-4 text-[#FF6D5A]" />
-            <span className="hidden sm:inline">{t.exitZen} [ESC]</span>
+            <Minimize2 className="w-4 h-4 text-[#00f0ff]" />
+            <span className="hidden sm:inline">DISENGAGE [ESC]</span>
           </button>
         </div>
       </div>
 
       {/* Main Focus Centerpiece */}
-      <div className="relative flex flex-col items-center justify-center my-auto text-center max-w-xl mx-auto w-full z-10">
+      <div className="relative flex flex-col items-center justify-center my-auto text-center max-w-2xl mx-auto w-full z-10">
         {/* Node container with glowing border */}
-        <div className="w-full bg-[#141B2D]/90 backdrop-blur-md rounded-3xl p-8 sm:p-12 border-2 border-[#FF6D5A]/40 shadow-2xl shadow-[#FF6D5A]/10 flex flex-col items-center relative">
-          {/* Node connector pins */}
-          <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-3 bg-[#FF6D5A] rounded-b-md shadow-md" />
-          <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-6 h-3 bg-[#FF6D5A] rounded-t-md shadow-md" />
+        <div className="w-full bg-[#050a16]/95 backdrop-blur-md p-8 sm:p-12 border-2 shadow-[0_0_60px_rgba(0,240,255,0.2)] flex flex-col items-center relative hud-card"
+          style={{ borderColor: modeColor }}
+        >
+          {/* HUD Corner Tech Markers */}
+          <div className="absolute top-2 left-2 text-[9px] font-techmono text-slate-500">// CHRONO_CORE</div>
+          <div className="absolute top-2 right-2 text-[9px] font-techmono text-slate-500">APPARATUS_v2.6</div>
+          <div className="absolute bottom-2 left-2 text-[9px] font-techmono text-slate-500">STATUS: {isRunning ? 'ENGAGED' : 'HOLD'}</div>
+          <div className="absolute bottom-2 right-2 text-[9px] font-techmono text-slate-500">GAIN: 100%</div>
 
           {activeTask && (
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0E1322] border border-[#283248] text-slate-200 text-xs font-mono mb-6">
-              <span className="w-2 h-2 rounded-full bg-[#24C789]" />
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#02050c] border border-[#13274f] text-slate-200 text-xs font-techmono mb-6 hud-chamfer">
+              <span className="w-2 h-2 rounded-full bg-[#00ff88] shadow-[0_0_6px_#00ff88]" />
               <span className="font-bold truncate max-w-xs sm:max-w-md">{activeTask.title}</span>
-              <span className="text-[#FF6D5A] font-bold">
-                [{activeTask.completedPomodoros}/{activeTask.estPomodoros} 🍅]
+              <span className="text-[#00f0ff] font-bold">
+                [{activeTask.completedPomodoros}/{activeTask.estPomodoros} SYNAPSES]
               </span>
             </div>
           )}
 
-          {/* Large Digital Monospace Display */}
-          <div className="text-7xl sm:text-9xl font-black font-mono tracking-tight text-white tabular-nums my-2 drop-shadow-md">
-            {formatTime(timeLeft)}
+          {/* Large Digital Orbitron Display with Glitch RGB-split */}
+          <div 
+            className="text-7xl sm:text-9xl font-black font-orbitron tracking-tight text-white tabular-nums my-2 drop-shadow-[0_0_30px_rgba(0,240,255,0.4)] text-glow-cyan cyber-glitch-text animate-glitch"
+            data-text={formattedTime}
+          >
+            {formattedTime}
           </div>
 
           {/* Linear Progress Bar */}
-          <div className="w-full max-w-md h-2.5 bg-[#0E1322] rounded-full overflow-hidden my-6 border border-[#283248]">
+          <div className="w-full max-w-md h-2 bg-[#02050c] overflow-hidden my-6 border border-[#13274f]">
             <div
-              style={{ width: `${progress}%` }}
-              className="h-full transition-all duration-700 ease-out bg-[#FF6D5A] shadow-md shadow-[#FF6D5A]/50"
+              style={{ width: `${progress}%`, backgroundColor: modeColor }}
+              className="h-full transition-all duration-700 ease-out shadow-[0_0_12px_currentColor]"
             />
           </div>
 
@@ -131,7 +147,7 @@ export const ZenMode: React.FC<ZenModeProps> = ({
           <div className="flex items-center justify-center gap-4 my-2">
             <button
               onClick={onReset}
-              className="p-4 rounded-2xl bg-[#0E1322] text-slate-400 hover:text-white hover:bg-[#1F2942] border border-[#283248] transition-all active:scale-95 cursor-pointer"
+              className="p-4 bg-[#02050c] text-slate-400 hover:text-white hover:border-[#00f0ff]/50 border border-[#13274f] transition-all active:scale-95 cursor-pointer hud-chamfer-btn cyber-glitch-hover"
               title={t.reset}
             >
               <RotateCcw className="w-5 h-5" />
@@ -139,45 +155,46 @@ export const ZenMode: React.FC<ZenModeProps> = ({
 
             <button
               onClick={onToggleTimer}
-              className={`px-10 py-4.5 rounded-2xl font-mono font-black text-lg shadow-xl shadow-[#FF6D5A]/25 flex items-center justify-center gap-3 transition-all active:scale-95 cursor-pointer min-w-[210px] ${
+              className={`px-10 py-4 font-orbitron font-extrabold text-base shadow-[0_0_25px_rgba(0,240,255,0.4)] flex items-center justify-center gap-3 transition-all active:scale-95 cursor-pointer min-w-[220px] hud-chamfer-btn cyber-glitch-hover ${
                 isRunning
-                  ? 'bg-white text-slate-950 hover:bg-slate-100'
-                  : 'bg-[#FF6D5A] hover:bg-[#ff5640] text-white'
+                  ? 'bg-white text-[#02050c] hover:bg-slate-200'
+                  : 'bg-[#00f0ff] hover:bg-[#4df5ff] text-[#02050c]'
               }`}
             >
               {isRunning ? (
                 <>
                   <Pause className="w-5 h-5 fill-current" />
-                  <span>PAUSE NODE</span>
+                  <span>HOLD SYNAPSE</span>
                 </>
               ) : (
                 <>
                   <Play className="w-5 h-5 fill-current ml-0.5" />
-                  <span>EXECUTE NODE</span>
+                  <span>ACTUATE CORE</span>
                 </>
               )}
             </button>
 
             <button
               onClick={onSkip}
-              className="p-4 rounded-2xl bg-[#0E1322] text-slate-400 hover:text-white hover:bg-[#1F2942] border border-[#283248] transition-all active:scale-95 cursor-pointer"
+              className="p-4 bg-[#02050c] text-slate-400 hover:text-white hover:border-[#00f0ff]/50 border border-[#13274f] transition-all active:scale-95 cursor-pointer hud-chamfer-btn cyber-glitch-hover"
               title={t.skip}
             >
               <SkipForward className="w-5 h-5" />
             </button>
           </div>
 
-          <p className="text-xs font-mono text-slate-500 mt-4">
-            Press <span className="text-[#FF6D5A] font-bold">[SPACE]</span> to Trigger/Pause • <span className="text-slate-300 font-bold">[ESC]</span> to Exit
+          <p className="text-xs font-techmono text-slate-400 mt-4">
+            Press <span className="text-[#00f0ff] font-bold">[SPACE]</span> to Actuate/Hold • <span className="text-[#00ff88] font-bold">[ESC]</span> to Disengage
           </p>
         </div>
       </div>
 
-      {/* Footer Quote */}
-      <div className="text-center text-xs font-mono text-slate-500 italic z-10">
-        // "{mode === 'pomodoro' ? t.focusQuote : t.breakQuote}"
+      {/* Footer System Telemetry */}
+      <div className="text-center text-xs font-techmono text-slate-400 italic z-10">
+        // "{mode === 'pomodoro' ? 'Maintain cognitive focus until synaptic loop terminates.' : 'Allow cerebral buffers to recalibrate before next pulse.'}"
       </div>
     </div>
   );
 };
+
 

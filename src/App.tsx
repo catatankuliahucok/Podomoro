@@ -29,7 +29,7 @@ import { SettingsModal } from './components/SettingsModal';
 import { ZenMode } from './components/ZenMode';
 import { PWAInstallBanner } from './components/PWAInstallBanner';
 import { translations } from './utils/translations';
-import { Sparkles, HelpCircle, CheckCircle2, ChevronRight, X } from 'lucide-react';
+import { Sparkles, HelpCircle, CheckCircle2, ChevronRight, X, Terminal, Cpu, Zap, Activity } from 'lucide-react';
 
 export default function App() {
   // Stored state initialization
@@ -163,11 +163,7 @@ export default function App() {
   };
 
   return (
-    <div className={`min-h-screen flex flex-col font-sans antialiased transition-colors ${
-      settings.darkMode 
-        ? 'dark bg-[#0A0D14] canvas-grid-dark text-slate-100' 
-        : 'bg-[#F4F6FB] canvas-grid-light text-slate-900'
-    }`}>
+    <div className={`min-h-screen flex flex-col font-sans antialiased bg-[#02050c] text-slate-100 cyber-scanlines relative selection:bg-[#00f0ff] selection:text-[#02050c]`}>
       {/* Navigation Header */}
       <Navbar
         activeTab={activeTab}
@@ -193,29 +189,29 @@ export default function App() {
 
       {/* Main Content Area */}
       <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col">
-        {/* PRD MVP Strategy Info Pill */}
+        {/* System HUD Status Banner */}
         <div className="mb-6">
-          <div className="bg-white/80 dark:bg-[#141B2D]/90 backdrop-blur-xs border border-slate-200 dark:border-[#283248] rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs">
+          <div className="bg-[#050a16]/90 backdrop-blur-md border border-[#13274f] p-3 sm:p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 hud-card shadow-[0_0_15px_rgba(0,240,255,0.08)]">
             <div className="flex items-center gap-3">
-              <div className="px-2.5 py-1 rounded-lg bg-[#FF6D5A] text-white font-mono font-black text-xs shrink-0 shadow-sm shadow-[#FF6D5A]/30">
-                PODOMORO ENGINE v1.0
+              <div className="px-2.5 py-1 bg-[#00f0ff]/10 text-[#00f0ff] font-orbitron font-extrabold text-[11px] shrink-0 border border-[#00f0ff]/30 text-glow-cyan">
+                SYS_MATRIX // v2.6
               </div>
-              <div className="text-xs">
-                <span className="font-bold text-slate-900 dark:text-white">
-                  Automated Focus & Task Execution:
+              <div className="text-xs font-techmono">
+                <span className="text-[#00ff88] font-bold">
+                  NEURAL FOCUS RUNTIME ACTIVE:
                 </span>{' '}
-                <span className="text-slate-600 dark:text-slate-300">
-                  Engine Timer (P0) • Task Queue (P0) • Web Audio Alarm & Synthesizer (P1) • Telemetry & Analytics (P1) • Custom Themes (P2).
+                <span className="text-slate-400">
+                  Synaptic Chrono (P0) • Task Synapses (P0) • Isochronic Synth (P1) • Neural Telemetry (P1) • Air-Gapped PWA.
                 </span>
               </div>
             </div>
 
             <button
               onClick={() => setShowPrdHelper(true)}
-              className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#1F2942] text-slate-800 dark:text-slate-200 text-xs font-mono font-bold hover:border-[#FF6D5A] transition-all shrink-0 border border-slate-200 dark:border-[#283248] flex items-center gap-1.5 cursor-pointer"
+              className="px-3 py-1 bg-[#02050c] text-[#00f0ff] text-xs font-techmono font-bold hover:bg-[#00f0ff]/10 transition-all shrink-0 border border-[#00f0ff]/30 flex items-center gap-1.5 cursor-pointer hud-chamfer-btn"
             >
-              <HelpCircle className="w-3.5 h-3.5 text-[#FF6D5A]" />
-              <span>MVP SPECS</span>
+              <HelpCircle className="w-3.5 h-3.5 text-[#00f0ff]" />
+              <span>SYS_SPECS</span>
             </button>
           </div>
         </div>
@@ -265,48 +261,48 @@ export default function App() {
         </div>
       </main>
 
-      {/* Footer */}
-      <footer className="w-full border-t border-slate-200/80 dark:border-[#283248] py-5 px-6 text-center text-xs text-slate-500 dark:text-slate-400 bg-white/70 dark:bg-[#0E1322]/90 backdrop-blur-xs">
-        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 font-mono">
+      {/* Footer with requested author credit */}
+      <footer className="w-full border-t border-[#13274f] py-4 px-6 text-center text-xs text-slate-400 bg-[#02050c]/95 backdrop-blur-md z-10">
+        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 font-techmono">
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-1.5 sm:gap-3 text-left">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#24C789]" />
-              <span className="font-bold text-slate-800 dark:text-slate-200">
-                Podomoro Workflow Automation
+              <span className="w-2 h-2 rounded-full bg-[#00ff88] shadow-[0_0_8px_#00ff88]" />
+              <span className="font-orbitron font-bold text-slate-200 text-glow-cyan text-[11px]">
+                CYBERPUNK HUD SCI-FI NEURAL MATRIX
               </span>
             </div>
-            <span className="hidden sm:inline text-slate-300 dark:text-slate-600">•</span>
-            <div className="text-[11px] text-slate-600 dark:text-slate-300 font-medium">
-              Dibuat @2026: <strong className="text-slate-900 dark:text-white font-bold">Ucok, S.Kom., MT</strong> (<a href="mailto:emailsinaga@gmail.com" className="text-[#FF6D5A] hover:underline">email: emailsinaga@gmail.com</a>)
+            <span className="hidden sm:inline text-[#13274f]">•</span>
+            <div className="text-[11px] text-slate-300 font-medium">
+              Dibuat @2026: <strong className="text-white font-bold text-glow-cyan">Ucok, S.Kom., MT</strong> (<a href="mailto:emailsinaga@gmail.com" className="text-[#00f0ff] hover:underline">email: emailsinaga@gmail.com</a>)
             </div>
           </div>
-          <div className="flex items-center gap-3 text-[11px]">
+          <div className="flex items-center gap-3 text-[10px] text-slate-400">
             <button
               onClick={() => setActiveTab('timer')}
-              className={`hover:text-[#FF6D5A] transition-colors cursor-pointer ${activeTab === 'timer' ? 'text-[#FF6D5A] font-bold' : ''}`}
+              className={`hover:text-[#00f0ff] transition-colors cursor-pointer ${activeTab === 'timer' ? 'text-[#00f0ff] font-bold' : ''}`}
             >
-              // TIMER
+              [ 01_CHRONO ]
             </button>
             <span>•</span>
             <button
               onClick={() => setActiveTab('tasks')}
-              className={`hover:text-[#FF6D5A] transition-colors cursor-pointer ${activeTab === 'tasks' ? 'text-[#FF6D5A] font-bold' : ''}`}
+              className={`hover:text-[#00f0ff] transition-colors cursor-pointer ${activeTab === 'tasks' ? 'text-[#00f0ff] font-bold' : ''}`}
             >
-              // TASKS
+              [ 02_SYNAPSES ]
             </button>
             <span>•</span>
             <button
               onClick={() => setActiveTab('analytics')}
-              className={`hover:text-[#FF6D5A] transition-colors cursor-pointer ${activeTab === 'analytics' ? 'text-[#FF6D5A] font-bold' : ''}`}
+              className={`hover:text-[#00f0ff] transition-colors cursor-pointer ${activeTab === 'analytics' ? 'text-[#00f0ff] font-bold' : ''}`}
             >
-              // TELEMETRY
+              [ 03_TELEMETRY ]
             </button>
             <span>•</span>
             <button
               onClick={() => setIsSettingsOpen(true)}
-              className="hover:text-[#FF6D5A] transition-colors cursor-pointer"
+              className="hover:text-[#00f0ff] transition-colors cursor-pointer"
             >
-              // PARAMS
+              [ 04_PARAMS ]
             </button>
           </div>
         </div>
@@ -359,97 +355,97 @@ export default function App() {
         />
       )}
 
-      {/* PRD MVP Prioritization Roadmap Modal */}
+      {/* PRD MVP Prioritization Roadmap Modal in Cyber HUD */}
       {showPrdHelper && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-in fade-in">
-          <div className="relative w-full max-w-xl bg-white dark:bg-[#141B2D] rounded-3xl p-6 shadow-2xl border border-slate-200 dark:border-[#283248] max-h-[85vh] overflow-y-auto custom-scrollbar">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-[#283248] mb-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in">
+          <div className="relative w-full max-w-xl bg-[#050a16] p-6 shadow-[0_0_50px_rgba(0,240,255,0.25)] border-2 border-[#00f0ff] max-h-[85vh] overflow-y-auto custom-scrollbar hud-card">
+            <div className="flex items-center justify-between pb-3 border-b border-[#13274f] mb-4">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-xl bg-[#FF6D5A]/10 text-[#FF6D5A] border border-[#FF6D5A]/25">
-                  <Sparkles className="w-5 h-5" />
+                <div className="p-2 bg-[#00f0ff]/10 text-[#00f0ff] border border-[#00f0ff]/30">
+                  <Cpu className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-black text-base text-slate-900 dark:text-white">
-                    Podomoro MVP Specification
+                  <h3 className="font-orbitron font-extrabold text-base text-white text-glow-cyan">
+                    HUD SYSTEM MVP ARCHITECTURE
                   </h3>
-                  <p className="text-xs font-mono text-slate-500 dark:text-slate-400">
-                    // ARCHITECTURE & PRD PRIORITIZATION MATRIX
+                  <p className="text-xs font-techmono text-slate-400">
+                    // CYBER CHRONOMETER SPECS & MATRIX METRICS
                   </p>
                 </div>
               </div>
               <button
                 onClick={() => setShowPrdHelper(false)}
-                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#1F2942] cursor-pointer"
+                className="p-1.5 text-slate-400 hover:text-[#ff2a5f] hover:bg-[#ff2a5f]/10 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="space-y-4 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-              <p className="font-mono">
-                Berdasarkan target KPI (10.000 DAU, 4 sesi/hari, retensi W4 ≥ 35%), berikut adalah matriks prioritas fitur untuk peluncuran <strong>Minimum Viable Product (MVP)</strong>:
+            <div className="space-y-4 text-xs font-techmono leading-relaxed text-slate-300">
+              <p className="text-slate-400">
+                // TARGET KPI: 10,000 DAU, 4 CYCLES/DAY, RETENTION W4 &gt;= 35%. MVP SPEC MATRIX:
               </p>
 
               {/* P0 */}
-              <div className="p-3.5 rounded-2xl bg-[#FF6D5A]/10 border border-[#FF6D5A]/30">
-                <div className="flex items-center justify-between font-mono font-bold text-[#FF6D5A] text-sm mb-1.5">
+              <div className="p-3.5 bg-[#02050c] border border-[#00f0ff]/40">
+                <div className="flex items-center justify-between font-orbitron font-bold text-[#00f0ff] text-xs mb-1.5">
                   <span className="flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-[#FF6D5A]" />
-                    P0: Core Loop Must-Have (Wajib Rilis)
+                    <span className="w-2 h-2 bg-[#00f0ff] shadow-[0_0_6px_#00f0ff]" />
+                    P0: CORE LOOP SYNAPSE (MANDATORY)
                   </span>
-                  <span className="text-[10px] px-2 py-0.5 rounded bg-[#FF6D5A]/20 text-[#FF6D5A]">SPRINT 1</span>
+                  <span className="text-[9px] px-2 py-0.5 bg-[#00f0ff]/20 text-[#00f0ff] border border-[#00f0ff]/30">SPRINT 1</span>
                 </div>
-                <ul className="list-disc list-inside space-y-1 text-slate-700 dark:text-slate-200 font-sans">
-                  <li><strong>Timer Pomodoro Akurat:</strong> Siklus 25m Fokus / 5m Istirahat / 15m Long Break tanpa drift background.</li>
-                  <li><strong>Kontrol Timer Lengkap:</strong> Start, Pause, Skip, Reset dengan shortcut keyboard (Spasi/R/S).</li>
-                  <li><strong>To-Do List Terintegrasi:</strong> Tambah, edit, hapus, dan pilih tugas aktif untuk dikerjakan.</li>
+                <ul className="list-disc list-inside space-y-1 text-slate-300 font-techmono text-[11px]">
+                  <li><strong>Chrono Engine Precision:</strong> 25m Focus / 5m Recharge / 15m Deep Sleep with Web Worker precision.</li>
+                  <li><strong>Actuation Controls:</strong> Engage, Hold, Skip, Reset with Hotkeys (Space / R / S).</li>
+                  <li><strong>Synaptic Task Matrix:</strong> Add, edit, purge, and focus on active node synapses.</li>
                 </ul>
               </div>
 
               {/* P1 */}
-              <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30">
-                <div className="flex items-center justify-between font-mono font-bold text-amber-500 text-sm mb-1.5">
+              <div className="p-3.5 bg-[#02050c] border border-[#00ff88]/40">
+                <div className="flex items-center justify-between font-orbitron font-bold text-[#00ff88] text-xs mb-1.5">
                   <span className="flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-amber-500" />
-                    P1: Retention & Engagement (Should-Have)
+                    <span className="w-2 h-2 bg-[#00ff88] shadow-[0_0_6px_#00ff88]" />
+                    P1: RETENTION & NEURAL FOCUS HARMONICS
                   </span>
-                  <span className="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-500">SPRINT 2</span>
+                  <span className="text-[9px] px-2 py-0.5 bg-[#00ff88]/20 text-[#00ff88] border border-[#00ff88]/30">SPRINT 2</span>
                 </div>
-                <ul className="list-disc list-inside space-y-1 text-slate-700 dark:text-slate-200 font-sans">
-                  <li><strong>Notifikasi & Ambient Noise:</strong> Alarm melodi Web Audio + Suara latar (Hujan, White Noise, Cafe) untuk fokus deep work.</li>
-                  <li><strong>Estimasi Sesi Pomodoro:</strong> Target 🍅 per tugas agar pengguna dapat mengukur kapasitas kerja.</li>
-                  <li><strong>Grafik Statistik & Streak:</strong> Pelacak hari beruntun (Streak) & grafik harian/mingguan untuk retensi W4.</li>
+                <ul className="list-disc list-inside space-y-1 text-slate-300 font-techmono text-[11px]">
+                  <li><strong>Sonic Synthesis & Ambient:</strong> Web Audio synthesizer harmonics (Rain, Cosmic Static, Cyber Cafe).</li>
+                  <li><strong>Synapse Nodes Quantum Target:</strong> Target node cycles to estimate deep work capacity.</li>
+                  <li><strong>Neural Telemetry Charts:</strong> 7-day chronometer telemetry and active synaptic streak tracking.</li>
                 </ul>
               </div>
 
               {/* P2 */}
-              <div className="p-3.5 rounded-2xl bg-[#7E5BEF]/10 border border-[#7E5BEF]/30">
-                <div className="flex items-center justify-between font-mono font-bold text-[#7E5BEF] dark:text-[#a28af7] text-sm mb-1.5">
+              <div className="p-3.5 bg-[#02050c] border border-[#d946ef]/40">
+                <div className="flex items-center justify-between font-orbitron font-bold text-[#d946ef] text-xs mb-1.5">
                   <span className="flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-[#7E5BEF]" />
-                    P2: Personalization & Delight (Nice-to-Have)
+                    <span className="w-2 h-2 bg-[#d946ef] shadow-[0_0_6px_#d946ef]" />
+                    P2: MATRIX VISUAL THEMES & ZEN APPARATUS
                   </span>
-                  <span className="text-[10px] px-2 py-0.5 rounded bg-[#7E5BEF]/20 text-[#7E5BEF]">SPRINT 3</span>
+                  <span className="text-[9px] px-2 py-0.5 bg-[#d946ef]/20 text-[#d946ef] border border-[#d946ef]/30">SPRINT 3</span>
                 </div>
-                <ul className="list-disc list-inside space-y-1 text-slate-700 dark:text-slate-300 font-sans">
-                  <li><strong>Tema Warna & Dark Mode:</strong> 5 pilihan tema (Tomato, Forest, Twilight, Ocean, Minimal).</li>
-                  <li><strong>Mode Zen Layar Penuh:</strong> Antarmuka minimalis bebas distraksi berlatar grid canvas modern.</li>
-                  <li><strong>Bilingual ID / EN:</strong> Dukungan penuh Bahasa Indonesia & Bahasa Inggris.</li>
+                <ul className="list-disc list-inside space-y-1 text-slate-300 font-techmono text-[11px]">
+                  <li><strong>Cyber HUD Palettes:</strong> Cyber-Abyss, Emerald Synapse, Fuchsia Pulse, Deep Matrix Blue, Stealth Monochrome.</li>
+                  <li><strong>Zen Fullscreen Apparatus:</strong> Zero-distraction HUD interface with realtime waveform visuals.</li>
+                  <li><strong>Air-Gapped PWA Capability:</strong> Full offline cache and device home screen deployment.</li>
                 </ul>
               </div>
 
-              <div className="p-3 rounded-xl bg-[#24C789]/10 text-[#24C789] border border-[#24C789]/30 text-xs font-mono font-medium flex items-center gap-2">
+              <div className="p-3 bg-[#00ff88]/10 text-[#00ff88] border border-[#00ff88]/30 text-xs font-techmono flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
-                <span>// ALL P0, P1, P2 MVP REQUIREMENTS IMPLEMENTED & ACTIVE</span>
+                <span>// ALL P0, P1, P2 ARCHITECTURE SYSTEMS DEPLOYED & OPERATIONAL</span>
               </div>
             </div>
 
             <div className="mt-5 flex justify-end">
               <button
                 onClick={() => setShowPrdHelper(false)}
-                className="px-5 py-2.5 rounded-xl bg-[#FF6D5A] hover:bg-[#ff5640] text-white text-xs font-mono font-bold shadow-md shadow-[#FF6D5A]/25 cursor-pointer"
+                className="px-5 py-2 bg-[#00f0ff] hover:bg-[#4df5ff] text-[#02050c] text-xs font-orbitron font-bold shadow-[0_0_15px_rgba(0,240,255,0.4)] cursor-pointer hud-chamfer-btn"
               >
-                CLOSE & RESUME EXECUTION
+                COMMIT & RESUME RUNTIME
               </button>
             </div>
           </div>
@@ -458,3 +454,4 @@ export default function App() {
     </div>
   );
 }
+

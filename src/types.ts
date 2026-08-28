@@ -26,7 +26,7 @@ export interface FocusSessionLog {
 
 export type AlarmSoundType = 'bell' | 'chime' | 'digital' | 'gong' | 'zen';
 export type AmbientSoundType = 'none' | 'whitenoise' | 'rain' | 'cafe' | 'forest' | 'waves';
-export type ColorTheme = 'tomato' | 'forest' | 'twilight' | 'ocean' | 'minimal';
+export type ColorTheme = 'cyberpunk' | 'synapse' | 'fuchsia' | 'amber' | 'tomato' | 'ocean' | 'minimal';
 export type Language = 'id' | 'en';
 
 export interface TimerSettings {
@@ -44,6 +44,7 @@ export interface TimerSettings {
   darkMode: boolean;
   language: Language;
   enableBrowserNotifications: boolean;
+  glitchEffects: boolean;
 }
 
 export interface DailyStat {

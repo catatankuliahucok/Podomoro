@@ -12,10 +12,11 @@ import {
   Globe, 
   Flame,
   Music2,
-  Workflow,
+  Cpu,
   Radio,
   Download,
-  Smartphone
+  Shield,
+  Activity
 } from 'lucide-react';
 import { AmbientSoundType, ColorTheme, Language, TimerMode } from '../types';
 import { translations } from '../utils/translations';
@@ -88,127 +89,149 @@ export const Navbar: React.FC<NavbarProps> = ({
     soundService.updateAmbientVolume(vol);
   };
 
-  const ambientSoundOptions: { id: AmbientSoundType; label: string; icon: string }[] = [
-    { id: 'none', label: t.ambientNone, icon: '🔇' },
-    { id: 'whitenoise', label: t.ambientWhitenoise, icon: '📻' },
-    { id: 'rain', label: t.ambientRain, icon: '🌧️' },
-    { id: 'cafe', label: t.ambientCafe, icon: '☕' },
-    { id: 'forest', label: t.ambientForest, icon: '🌲' },
-    { id: 'waves', label: t.ambientWaves, icon: '🌊' },
+  const ambientSoundOptions: { id: AmbientSoundType; label: string; icon: string; freq: string }[] = [
+    { id: 'none', label: t.ambientNone, icon: '🔇', freq: 'OFFLINE' },
+    { id: 'whitenoise', label: t.ambientWhitenoise, icon: '📻', freq: '432 Hz' },
+    { id: 'rain', label: t.ambientRain, icon: '🌧️', freq: 'SYNTH_RAIN' },
+    { id: 'cafe', label: t.ambientCafe, icon: '☕', freq: 'CYBER_HUB' },
+    { id: 'forest', label: t.ambientForest, icon: '🌲', freq: 'BIO_DOME' },
+    { id: 'waves', label: t.ambientWaves, icon: '🌊', freq: 'PULSE_FLUX' },
   ];
 
   return (
-    <header className="w-full border-b border-slate-200/90 dark:border-[#242D45] bg-white/95 dark:bg-[#0E1322]/95 backdrop-blur-md sticky top-0 z-30 transition-colors shadow-xs">
+    <header className="w-full border-b border-[#13274f] bg-[#02050c]/90 backdrop-blur-xl sticky top-0 z-30 transition-colors shadow-[0_4px_25px_rgba(0,0,0,0.8)]">
+      {/* Top Telemetry Diagnostic Line */}
+      <div className="w-full bg-[#050a16] border-b border-[#13274f]/80 px-4 py-0.5 flex items-center justify-between text-[9px] font-techmono text-[#00f0ff]/70 tracking-widest uppercase">
+        <div className="flex items-center gap-3">
+          <span className="flex items-center gap-1">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#00ff88] animate-ping" />
+            <span>[ NEURAL_LINK: SYNCHRONIZED ]</span>
+          </span>
+          <span className="hidden sm:inline text-slate-500">|</span>
+          <span className="hidden sm:inline text-slate-400">SYS.CORE // MATRIX_ENGINE_v2.6</span>
+        </div>
+        <div className="flex items-center gap-3">
+          <span className="text-[#00f0ff] animate-glitch">STATUS: NOMINAL</span>
+          <span className="hidden sm:inline text-[#d946ef]">[ LATENCY: 0.2ms ]</span>
+          <span className="hidden md:inline px-1.5 py-0.2 border border-[#00f0ff]/40 text-[8px] text-[#00f0ff]">
+            GLITCH_MATRIX: ACTIVE
+          </span>
+        </div>
+      </div>
+
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-        {/* Brand */}
+        {/* Brand with Sci-Fi HUD Shield & Orbitron Typography */}
         <div className="flex items-center gap-3">
           <button 
             onClick={() => setActiveTab('timer')}
             className="flex items-center gap-3 group text-left cursor-pointer focus:outline-none"
             id="nav-brand-btn"
           >
-            {/* Node Icon Mark */}
-            <div className="relative w-9 h-9 rounded-xl bg-gradient-to-br from-[#FF6D5A] via-[#FF5640] to-[#EA4B71] text-white flex items-center justify-center font-bold shadow-md shadow-[#FF6D5A]/25 group-hover:scale-105 transition-transform">
-              <Workflow className="w-5 h-5 text-white" />
-              {/* Connector Pin on node */}
-              <span className="absolute -right-1 w-2 h-2 rounded-full bg-[#24C789] ring-2 ring-white dark:ring-[#0E1322] animate-pulse" />
+            {/* Holographic HUD Mark */}
+            <div className="relative w-10 h-10 bg-[#050a16] border border-[#00f0ff]/60 flex items-center justify-center font-bold hud-chamfer-btn shadow-[0_0_15px_rgba(0,240,255,0.3)] group-hover:shadow-[0_0_25px_rgba(0,240,255,0.6)] group-hover:border-[#00f0ff] transition-all cyber-glitch-hover">
+              <Cpu className="w-5 h-5 text-[#00f0ff] animate-pulse" />
+              {/* Corner Notches */}
+              <span className="absolute top-0 left-0 w-1.5 h-1.5 bg-[#00f0ff]" />
+              <span className="absolute bottom-0 right-0 w-1.5 h-1.5 bg-[#00ff88]" />
             </div>
 
             <div>
-              <div className="flex items-center gap-1.5">
-                <span className="font-black text-lg tracking-tight text-slate-900 dark:text-white flex items-center gap-1">
-                  <span>Podomoro</span>
-                  <span className="text-[#FF6D5A] text-xl leading-none">.</span>
+              <div className="flex items-center gap-2">
+                <span 
+                  className="font-orbitron font-extrabold text-lg tracking-wider text-white flex items-center gap-1 text-glow-cyan cyber-glitch-text cyber-glitch-hover"
+                  data-text="PODOMORO"
+                >
+                  <span>PODOMORO</span>
                 </span>
-                <span className="text-[10px] tracking-wider uppercase font-mono font-bold px-1.5 py-0.5 rounded bg-[#FF6D5A]/10 dark:bg-[#FF6D5A]/20 text-[#FF6D5A] border border-[#FF6D5A]/25">
-                  Flow
+                <span className="text-[9px] tracking-widest uppercase font-techmono font-bold px-1.5 py-0.5 bg-[#00f0ff]/10 text-[#00f0ff] border border-[#00f0ff]/40 animate-glitch-fast">
+                  MATRIX
                 </span>
               </div>
-              <p className="text-[10px] font-mono text-slate-500 dark:text-slate-400 hidden sm:block leading-none tracking-tight">
-                AUTOMATED FOCUS ENGINE
+              <p className="text-[10px] font-techmono text-[#00ff88] hidden sm:block leading-none tracking-wider">
+                // NEURAL FOCUS PROTOCOL
               </p>
             </div>
           </button>
         </div>
 
-        {/* Navigation Tabs */}
-        <nav className="flex items-center gap-1 bg-slate-100/90 dark:bg-[#141B2D] p-1 rounded-xl border border-slate-200 dark:border-[#283248]">
+        {/* Navigation Tabs - Sci-Fi HUD Command Deck */}
+        <nav className="flex items-center gap-1 bg-[#050a16] p-1 border border-[#13274f] hud-chamfer">
           <button
             id="tab-timer-btn"
             onClick={() => setActiveTab('timer')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 px-3.5 py-1.5 text-xs sm:text-sm font-chakra font-bold tracking-wide transition-all cursor-pointer hud-chamfer-btn cyber-glitch-hover ${
               activeTab === 'timer'
-                ? 'bg-white dark:bg-[#1F2942] text-slate-900 dark:text-white shadow-sm ring-1 ring-black/5 dark:ring-white/10 text-[#FF6D5A] dark:text-[#ff8a7a]'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                ? 'bg-[#00f0ff] text-[#02050c] shadow-[0_0_15px_rgba(0,240,255,0.5)]'
+                : 'text-slate-400 hover:text-[#00f0ff] hover:bg-[#00f0ff]/10'
             }`}
           >
-            <Timer className={`w-3.5 h-3.5 ${activeTab === 'timer' ? 'text-[#FF6D5A]' : ''}`} />
-            <span>Timer</span>
+            <Timer className="w-3.5 h-3.5" />
+            <span>TIMER</span>
           </button>
 
           <button
             id="tab-tasks-btn"
             onClick={() => setActiveTab('tasks')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 px-3.5 py-1.5 text-xs sm:text-sm font-chakra font-bold tracking-wide transition-all cursor-pointer hud-chamfer-btn cyber-glitch-hover ${
               activeTab === 'tasks'
-                ? 'bg-white dark:bg-[#1F2942] text-slate-900 dark:text-white shadow-sm ring-1 ring-black/5 dark:ring-white/10 text-[#FF6D5A] dark:text-[#ff8a7a]'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                ? 'bg-[#00ff88] text-[#02050c] shadow-[0_0_15px_rgba(0,255,136,0.5)]'
+                : 'text-slate-400 hover:text-[#00ff88] hover:bg-[#00ff88]/10'
             }`}
           >
-            <CheckSquare className={`w-3.5 h-3.5 ${activeTab === 'tasks' ? 'text-[#FF6D5A]' : ''}`} />
-            <span>{language === 'id' ? 'Tugas' : 'Tasks'}</span>
+            <CheckSquare className="w-3.5 h-3.5" />
+            <span>{language === 'id' ? 'TUGAS' : 'TASKS'}</span>
           </button>
 
           <button
             id="tab-analytics-btn"
             onClick={() => setActiveTab('analytics')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 px-3.5 py-1.5 text-xs sm:text-sm font-chakra font-bold tracking-wide transition-all cursor-pointer hud-chamfer-btn cyber-glitch-hover ${
               activeTab === 'analytics'
-                ? 'bg-white dark:bg-[#1F2942] text-slate-900 dark:text-white shadow-sm ring-1 ring-black/5 dark:ring-white/10 text-[#FF6D5A] dark:text-[#ff8a7a]'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                ? 'bg-[#d946ef] text-[#02050c] shadow-[0_0_15px_rgba(217,70,239,0.5)]'
+                : 'text-slate-400 hover:text-[#d946ef] hover:bg-[#d946ef]/10'
             }`}
           >
-            <BarChart3 className={`w-3.5 h-3.5 ${activeTab === 'analytics' ? 'text-[#FF6D5A]' : ''}`} />
-            <span>{language === 'id' ? 'Metrik' : 'Metrics'}</span>
+            <BarChart3 className="w-3.5 h-3.5" />
+            <span>{language === 'id' ? 'METRIK' : 'METRICS'}</span>
           </button>
         </nav>
 
         {/* Quick Stats & Controls */}
         <div className="flex items-center gap-1.5 sm:gap-2">
-          {/* Daily Streak & Count */}
-          <div className="hidden md:flex items-center gap-2 pr-2 border-r border-slate-200 dark:border-[#283248]">
+          {/* Daily Streak & Count Telemetry */}
+          <div className="hidden md:flex items-center gap-2 pr-2 border-r border-[#13274f]">
             <div 
-              className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/10 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400 text-xs font-mono font-bold border border-amber-500/30"
+              className="flex items-center gap-1.5 px-2.5 py-1 bg-[#050a16] text-[#00ff88] text-xs font-techmono font-bold border border-[#00ff88]/40 shadow-[0_0_10px_rgba(0,255,136,0.15)]"
               title={`${streak} ${t.streak}`}
             >
-              <Flame className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
+              <Flame className="w-3.5 h-3.5 text-[#00ff88] fill-[#00ff88]" />
               <span>{streak}d STREAK</span>
             </div>
 
             <div 
-              className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FF6D5A]/10 dark:bg-[#FF6D5A]/15 text-[#FF6D5A] dark:text-[#ff8a7a] text-xs font-mono font-bold border border-[#FF6D5A]/30"
+              className="flex items-center gap-1.5 px-2.5 py-1 bg-[#050a16] text-[#00f0ff] text-xs font-techmono font-bold border border-[#00f0ff]/40 shadow-[0_0_10px_rgba(0,240,255,0.15)]"
               title={`${completedPomodorosToday} ${t.todayFocus}`}
             >
-              <Radio className="w-3 h-3 text-[#FF6D5A] animate-pulse" />
-              <span>{completedPomodorosToday} SESSIONS</span>
+              <Activity className="w-3 h-3 text-[#00f0ff] animate-pulse" />
+              <span>{completedPomodorosToday} CYCLES</span>
             </div>
           </div>
 
-          {/* Ambient Sound Popover Toggle */}
+          {/* Ambient Sound Matrix Popover Toggle */}
           <div className="relative">
             <button
               id="ambient-sound-toggle-btn"
               onClick={() => setShowAmbientMenu(!showAmbientMenu)}
-              className={`p-2 rounded-xl text-xs font-medium border flex items-center gap-1.5 transition-all cursor-pointer ${
+              className={`p-2 text-xs font-chakra font-semibold border transition-all cursor-pointer flex items-center gap-1.5 hud-chamfer-btn ${
                 ambientSound !== 'none'
-                  ? 'bg-[#24C789]/15 text-[#1fa975] dark:text-[#45dfa4] border-[#24C789]/40 ring-2 ring-[#24C789]/20'
-                  : 'bg-slate-100 dark:bg-[#141B2D] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-[#283248] hover:bg-slate-200 dark:hover:bg-[#1F2942]'
+                  ? 'bg-[#00ff88]/20 text-[#00ff88] border-[#00ff88] shadow-[0_0_15px_rgba(0,255,136,0.3)]'
+                  : 'bg-[#050a16] text-slate-300 border-[#13274f] hover:border-[#00f0ff] hover:text-[#00f0ff]'
               }`}
               title={t.ambientSound}
             >
-              {ambientSound !== 'none' ? <Volume2 className="w-4 h-4 text-[#24C789] animate-pulse" /> : <Music2 className="w-4 h-4" />}
-              <span className="hidden lg:inline text-xs font-mono">
-                {ambientSound === 'none' ? 'Audio' : ambientSoundOptions.find(o => o.id === ambientSound)?.label.split(' ')[0]}
+              {ambientSound !== 'none' ? <Volume2 className="w-4 h-4 text-[#00ff88] animate-pulse" /> : <Music2 className="w-4 h-4" />}
+              <span className="hidden lg:inline text-xs font-techmono">
+                {ambientSound === 'none' ? 'AUDIO' : ambientSoundOptions.find(o => o.id === ambientSound)?.label.split(' ')[0]}
               </span>
             </button>
 
@@ -218,47 +241,49 @@ export const Navbar: React.FC<NavbarProps> = ({
                   className="fixed inset-0 z-40" 
                   onClick={() => setShowAmbientMenu(false)}
                 />
-                <div className="absolute right-0 mt-2 w-64 p-3 bg-white dark:bg-[#141B2D] rounded-2xl shadow-2xl border border-slate-200 dark:border-[#283248] z-50 animate-in fade-in zoom-in-95">
-                  <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100 dark:border-[#283248]">
-                    <span className="text-xs font-bold font-mono uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-1.5">
-                      <Music2 className="w-3.5 h-3.5 text-[#FF6D5A]" />
-                      {t.ambientSound}
+                <div className="absolute right-0 mt-2 w-72 p-3.5 bg-[#050a16] rounded-none shadow-[0_0_35px_rgba(0,240,255,0.25)] border-2 border-[#00f0ff]/60 z-50 animate-in fade-in zoom-in-95 hud-card">
+                  <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#13274f]">
+                    <span className="text-xs font-bold font-orbitron uppercase tracking-wider text-[#00f0ff] flex items-center gap-1.5">
+                      <Music2 className="w-3.5 h-3.5 text-[#00f0ff]" />
+                      NEURAL AUDIO SYNTH
                     </span>
                     {ambientSound !== 'none' && (
                       <button
                         onClick={() => handleAmbientChange('none')}
-                        className="text-[11px] text-[#FF6D5A] hover:underline flex items-center gap-1 font-semibold"
+                        className="text-[10px] text-[#ff2a5f] hover:underline flex items-center gap-1 font-techmono font-bold"
                       >
                         <VolumeX className="w-3 h-3" />
-                        {t.ambientNone}
+                        TERMINATE
                       </button>
                     )}
                   </div>
 
-                  <div className="space-y-1">
+                  <div className="space-y-1.5">
                     {ambientSoundOptions.map((opt) => (
                       <button
                         key={opt.id}
                         onClick={() => handleAmbientChange(opt.id)}
-                        className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                        className={`w-full flex items-center justify-between px-3 py-2 text-xs font-chakra transition-colors cursor-pointer border ${
                           ambientSound === opt.id
-                            ? 'bg-[#FF6D5A]/15 text-[#FF6D5A] font-bold border border-[#FF6D5A]/30'
-                            : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1F2942]'
+                            ? 'bg-[#00f0ff]/15 text-[#00f0ff] font-bold border-[#00f0ff] shadow-[0_0_10px_rgba(0,240,255,0.25)]'
+                            : 'text-slate-300 border-[#13274f]/60 hover:bg-[#13274f]/40 hover:text-white'
                         }`}
                       >
                         <span className="flex items-center gap-2">
                           <span>{opt.icon}</span>
                           <span>{opt.label}</span>
                         </span>
-                        {ambientSound === opt.id && <span className="w-2 h-2 rounded-full bg-[#FF6D5A]" />}
+                        <span className="text-[10px] font-techmono text-slate-400">
+                          {opt.freq}
+                        </span>
                       </button>
                     ))}
                   </div>
 
                   {ambientSound !== 'none' && (
-                    <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-[#283248]">
-                      <div className="flex justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400 mb-1">
-                        <span>VOLUME</span>
+                    <div className="mt-3 pt-2.5 border-t border-[#13274f]">
+                      <div className="flex justify-between text-[10px] font-techmono text-[#00f0ff] mb-1">
+                        <span>SYNTH GAIN AMPLITUDE</span>
                         <span>{Math.round(ambientVolume * 100)}%</span>
                       </div>
                       <input
@@ -268,7 +293,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         step="0.05"
                         value={ambientVolume}
                         onChange={(e) => handleVolumeChange(parseFloat(e.target.value))}
-                        className="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-[#FF6D5A]"
+                        className="w-full h-1.5 bg-[#13274f] rounded-none appearance-none cursor-pointer accent-[#00f0ff]"
                       />
                     </div>
                   )}
@@ -277,12 +302,12 @@ export const Navbar: React.FC<NavbarProps> = ({
             )}
           </div>
 
-          {/* Zen Fullscreen Mode */}
+          {/* Zen Matrix Fullscreen Mode */}
           <button
             id="zen-mode-btn"
             onClick={onEnterZenMode}
-            className="p-2 rounded-xl bg-slate-100 dark:bg-[#141B2D] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-[#283248] hover:bg-slate-200 dark:hover:bg-[#1F2942] transition-colors cursor-pointer"
-            title={t.zenMode}
+            className="p-2 bg-[#050a16] text-slate-300 border border-[#13274f] hover:border-[#00f0ff] hover:text-[#00f0ff] transition-colors cursor-pointer hud-chamfer-btn shadow-[0_0_10px_rgba(0,0,0,0.5)]"
+            title="Neural Zen Void Matrix"
           >
             <Maximize2 className="w-4 h-4" />
           </button>
@@ -291,20 +316,20 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             id="dark-mode-toggle-btn"
             onClick={() => setDarkMode(!darkMode)}
-            className="p-2 rounded-xl bg-slate-100 dark:bg-[#141B2D] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-400/20 hover:bg-slate-200 dark:hover:bg-[#1F2942] transition-colors cursor-pointer"
+            className="p-2 bg-[#050a16] text-slate-300 border border-[#13274f] hover:border-[#00f0ff] hover:text-[#00f0ff] transition-colors cursor-pointer hud-chamfer-btn"
             title={t.darkMode}
           >
-            {darkMode ? <Sun className="w-4 h-4 text-[#FFB703]" /> : <Moon className="w-4 h-4 text-slate-600" />}
+            {darkMode ? <Sun className="w-4 h-4 text-[#ffaa00]" /> : <Moon className="w-4 h-4 text-[#00f0ff]" />}
           </button>
 
           {/* Language Switch */}
           <button
             id="lang-toggle-btn"
             onClick={() => setLanguage(language === 'id' ? 'en' : 'id')}
-            className="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-[#141B2D] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#283248] hover:bg-slate-200 dark:hover:bg-[#1F2942] transition-colors text-xs font-mono font-bold flex items-center gap-1 cursor-pointer"
+            className="px-2.5 py-1.5 bg-[#050a16] text-slate-300 border border-[#13274f] hover:border-[#00f0ff] hover:text-[#00f0ff] transition-colors text-xs font-techmono font-bold flex items-center gap-1 cursor-pointer hud-chamfer-btn"
             title={t.language}
           >
-            <Globe className="w-3.5 h-3.5 text-[#FF6D5A]" />
+            <Globe className="w-3.5 h-3.5 text-[#00f0ff]" />
             <span>{language.toUpperCase()}</span>
           </button>
 
@@ -313,16 +338,16 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               id="install-pwa-btn"
               onClick={handleInstallClick}
-              className={`p-2 rounded-xl border transition-all cursor-pointer flex items-center gap-1.5 ${
+              className={`p-2 border transition-all cursor-pointer flex items-center gap-1.5 hud-chamfer-btn ${
                 isInstallable
-                  ? 'bg-[#FF6D5A]/15 text-[#FF6D5A] border-[#FF6D5A]/40 hover:bg-[#FF6D5A]/25 ring-2 ring-[#FF6D5A]/20 font-bold'
-                  : 'bg-slate-100 dark:bg-[#141B2D] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-[#283248] hover:bg-slate-200 dark:hover:bg-[#1F2942]'
+                  ? 'bg-[#00f0ff]/20 text-[#00f0ff] border-[#00f0ff] shadow-[0_0_15px_rgba(0,240,255,0.4)] font-bold animate-pulse'
+                  : 'bg-[#050a16] text-slate-300 border-[#13274f] hover:border-[#00f0ff] hover:text-[#00f0ff]'
               }`}
-              title={language === 'id' ? 'Pasang / Install Aplikasi di Perangkat' : 'Install App to Device'}
+              title={language === 'id' ? 'Pasang / Deploy ke Cyberdeck' : 'Deploy to Device Cyberdeck'}
             >
-              <Download className={`w-4 h-4 ${isInstallable ? 'text-[#FF6D5A] animate-bounce' : ''}`} />
-              <span className="hidden xl:inline text-xs font-mono font-bold">
-                {language === 'id' ? 'Install' : 'Install'}
+              <Download className="w-4 h-4 text-[#00f0ff]" />
+              <span className="hidden xl:inline text-xs font-techmono font-bold">
+                DEPLOY
               </span>
             </button>
           )}
@@ -331,7 +356,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             id="settings-btn"
             onClick={onOpenSettings}
-            className="p-2 rounded-xl bg-slate-100 dark:bg-[#141B2D] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-[#283248] hover:bg-slate-200 dark:hover:bg-[#1F2942] transition-colors cursor-pointer"
+            className="p-2 bg-[#050a16] text-slate-300 border border-[#13274f] hover:border-[#00f0ff] hover:text-[#00f0ff] transition-colors cursor-pointer hud-chamfer-btn"
             title={t.settings}
           >
             <Settings className="w-4 h-4" />
@@ -341,3 +366,4 @@ export const Navbar: React.FC<NavbarProps> = ({
     </header>
   );
 };
+

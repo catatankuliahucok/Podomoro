@@ -13,7 +13,11 @@ import {
   Minus,
   Zap,
   Activity,
-  ArrowRight
+  ArrowRight,
+  Shield,
+  Radio,
+  Cpu,
+  Target
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { ColorTheme, Language, Task, TimerMode, TimerSettings } from '../types';
@@ -63,6 +67,13 @@ export const TimerDisplay: React.FC<TimerDisplayProps> = ({
   const timerRef = useRef<number | null>(null);
   const lastTickRef = useRef<number>(Date.now());
   const [showCelebration, setShowCelebration] = useState(false);
+  const [isGlitching, setIsGlitching] = useState(false);
+
+  // Trigger manual or automatic glitch burst
+  const triggerGlitchBurst = () => {
+    setIsGlitching(true);
+    setTimeout(() => setIsGlitching(false), 900);
+  };
 
   // Format MM:SS
   const formatTime = (seconds: number) => {
@@ -70,6 +81,8 @@ export const TimerDisplay: React.FC<TimerDisplayProps> = ({
     const secs = seconds % 60;
     return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
   };
+
+  const formattedTime = formatTime(timeLeft);
 
   // Progress percentage (0 to 100)
   const progress = totalTime > 0 ? ((totalTime - timeLeft) / totalTime) * 100 : 0;
@@ -93,9 +106,10 @@ export const TimerDisplay: React.FC<TimerDisplayProps> = ({
     // Confetti celebration
     try {
       confetti({
-        particleCount: 90,
-        spread: 70,
-        origin: { y: 0.6 }
+        particleCount: 100,
+        spread: 80,
+        origin: { y: 0.6 },
+        colors: ['#00f0ff', '#00ff88', '#d946ef', '#ffaa00']
       });
     } catch {
       // fallback
@@ -162,11 +176,11 @@ export const TimerDisplay: React.FC<TimerDisplayProps> = ({
     };
   }, [isRunning, totalTime, mode, completedRounds, settings]);
 
-  // Update Page Title
+  // Update Page Title with Cyber Monospace format
   useEffect(() => {
     const formatted = formatTime(timeLeft);
-    const modeLabel = mode === 'pomodoro' ? t.pomodoro : mode === 'shortBreak' ? t.shortBreak : t.longBreak;
-    document.title = `${formatted} • ${modeLabel} | Podomoro`;
+    const modeLabel = mode === 'pomodoro' ? 'FOCUS_NODE' : mode === 'shortBreak' ? 'SYNAPSE_RECHARGE' : 'SYSTEM_RESET';
+    document.title = `[${formatted}] ${modeLabel} • PODOMORO MATRIX`;
   }, [timeLeft, mode, language]);
 
   // Keyboard Shortcuts (Space to play/pause, 'r' to reset, 's' to skip)
@@ -205,7 +219,7 @@ export const TimerDisplay: React.FC<TimerDisplayProps> = ({
   };
 
   const handleSkip = () => {
-    if (confirm(mode === 'pomodoro' ? 'Lewati sesi fokus ini?' : 'Lewati waktu istirahat?')) {
+    if (confirm(mode === 'pomodoro' ? '[TERMINATE_CYCLE] Lewati sesi fokus saat ini?' : '[TERMINATE_BREAK] Lewati waktu istirahat?')) {
       if (mode === 'pomodoro') {
         const isLong = (completedRounds + 1) % settings.longBreakInterval === 0;
         handleSwitchMode(isLong ? 'longBreak' : 'shortBreak');
@@ -227,153 +241,204 @@ export const TimerDisplay: React.FC<TimerDisplayProps> = ({
 
   const currentCycle = (completedRounds % settings.longBreakInterval) + 1;
 
+  // Active theme color code
+  const currentAccentHex = mode === 'pomodoro' ? '#00f0ff' : mode === 'shortBreak' ? '#00ff88' : '#d946ef';
+
   return (
     <div className="w-full max-w-xl mx-auto flex flex-col items-center">
-      {/* Mode Workflow Tabs */}
-      <div className="w-full flex items-center justify-center p-1.5 rounded-2xl bg-white/80 dark:bg-[#141B2D]/90 border border-slate-200 dark:border-[#283248] mb-6 shadow-xs backdrop-blur-sm">
+      {/* Sci-Fi Protocol Selectors */}
+      <div className="w-full flex items-center justify-center p-1 bg-[#050a16] border border-[#13274f] mb-6 hud-chamfer shadow-[0_0_20px_rgba(0,0,0,0.8)]">
         <button
           id="mode-pomodoro-btn"
           onClick={() => handleSwitchMode('pomodoro')}
-          className={`flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
+          className={`flex-1 py-2.5 px-3 text-xs sm:text-sm font-chakra font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer hud-chamfer-btn ${
             mode === 'pomodoro'
-              ? 'bg-[#FF6D5A] text-white shadow-md shadow-[#FF6D5A]/25'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              ? 'bg-[#00f0ff] text-[#02050c] shadow-[0_0_15px_rgba(0,240,255,0.4)]'
+              : 'text-slate-400 hover:text-[#00f0ff] hover:bg-[#00f0ff]/10'
           }`}
         >
           <Zap className="w-3.5 h-3.5" />
           <span>{t.pomodoro}</span>
-          <span className="text-[10px] font-mono opacity-80">({settings.pomodoroTime}m)</span>
+          <span className="text-[10px] font-techmono opacity-90">[{settings.pomodoroTime}M]</span>
         </button>
 
         <button
           id="mode-short-break-btn"
           onClick={() => handleSwitchMode('shortBreak')}
-          className={`flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
+          className={`flex-1 py-2.5 px-3 text-xs sm:text-sm font-chakra font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer hud-chamfer-btn ${
             mode === 'shortBreak'
-              ? 'bg-[#24C789] text-white shadow-md shadow-[#24C789]/25'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              ? 'bg-[#00ff88] text-[#02050c] shadow-[0_0_15px_rgba(0,255,136,0.4)]'
+              : 'text-slate-400 hover:text-[#00ff88] hover:bg-[#00ff88]/10'
           }`}
         >
           <Coffee className="w-3.5 h-3.5" />
           <span>{t.shortBreak}</span>
-          <span className="text-[10px] font-mono opacity-80">({settings.shortBreakTime}m)</span>
+          <span className="text-[10px] font-techmono opacity-90">[{settings.shortBreakTime}M]</span>
         </button>
 
         <button
           id="mode-long-break-btn"
           onClick={() => handleSwitchMode('longBreak')}
-          className={`flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
+          className={`flex-1 py-2.5 px-3 text-xs sm:text-sm font-chakra font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer hud-chamfer-btn ${
             mode === 'longBreak'
-              ? 'bg-[#7E5BEF] text-white shadow-md shadow-[#7E5BEF]/25'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              ? 'bg-[#d946ef] text-[#02050c] shadow-[0_0_15px_rgba(217,70,239,0.4)]'
+              : 'text-slate-400 hover:text-[#d946ef] hover:bg-[#d946ef]/10'
           }`}
         >
           <Moon className="w-3.5 h-3.5" />
           <span>{t.longBreak}</span>
-          <span className="text-[10px] font-mono opacity-80">({settings.longBreakTime}m)</span>
+          <span className="text-[10px] font-techmono opacity-90">[{settings.longBreakTime}M]</span>
         </button>
       </div>
 
-      {/* Main Timer Dial Card */}
-      <div className="relative w-full bg-white dark:bg-[#141B2D] rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-[#283248] shadow-lg shadow-slate-900/5 dark:shadow-black/40 flex flex-col items-center">
-        {/* Decorative Node Handles on Left & Right */}
-        <div className="absolute -left-2 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-white dark:bg-[#0E1322] border-2 border-[#FF6D5A] shadow-sm flex items-center justify-center">
-          <div className="w-1.5 h-1.5 rounded-full bg-[#FF6D5A]" />
+      {/* Main Neural HUD Core Dial Card */}
+      <div className="relative w-full bg-[#050a16] p-6 sm:p-8 border-2 border-[#13274f] shadow-[0_0_50px_rgba(0,240,255,0.08)] flex flex-col items-center hud-card cyber-glitch-card">
+        {/* Dynamic Glitch Scan Line */}
+        <div className="cyber-glitch-scan-line" />
+
+        {/* Sci-Fi Decorative Angle Markers & Tech Slashes */}
+        <div className="absolute top-3 left-4 flex items-center gap-1 text-[9px] font-techmono text-[#00f0ff]/60">
+          <span>// CORE_ID: MATRIX_01</span>
         </div>
-        <div className="absolute -right-2 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-white dark:bg-[#0E1322] border-2 border-[#24C789] shadow-sm flex items-center justify-center">
-          <div className="w-1.5 h-1.5 rounded-full bg-[#24C789]" />
+        <div className="absolute top-3 right-4 flex items-center gap-2">
+          {/* Overcharge Glitch Burst Trigger Button */}
+          <button
+            onClick={triggerGlitchBurst}
+            className={`px-2 py-0.5 text-[9px] font-techmono font-bold border transition-all cursor-pointer hud-chamfer-btn ${
+              isGlitching 
+                ? 'bg-[#ff2a5f] text-white border-[#ff2a5f] shadow-[0_0_12px_#ff2a5f]' 
+                : 'bg-[#02050c] text-[#00f0ff] border-[#00f0ff]/40 hover:bg-[#00f0ff]/20 hover:border-[#00f0ff]'
+            }`}
+            title="Trigger Cyber Glitch Surge"
+          >
+            ⚡ GLITCH_SURGE
+          </button>
+          <span className="text-[9px] font-techmono text-[#00ff88]/70 hidden sm:inline">FREQ: 432.00 Hz</span>
         </div>
 
         {/* Top Node Status Header */}
-        <div className="w-full flex items-center justify-between mb-3 text-xs">
+        <div className="w-full flex items-center justify-between mt-3 mb-2 text-xs border-b border-[#13274f]/70 pb-2">
           <div className="flex items-center gap-2">
-            <span className={`w-2 h-2 rounded-full ${isRunning ? 'bg-[#24C789] animate-ping' : 'bg-slate-400'}`} />
-            <span className="font-mono font-bold text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              {isRunning ? 'STATUS: EXECUTING' : 'STATUS: IDLE'}
+            <span className={`w-2 h-2 rounded-full ${isRunning ? 'bg-[#00ff88] animate-ping' : 'bg-[#ffaa00]'}`} />
+            <span className={`font-techmono font-bold text-[11px] uppercase tracking-wider text-slate-300 ${isGlitching ? 'glitch-burst' : ''}`}>
+              {isRunning ? '[ PROTOCOL: ACTIVE_FOCUS ]' : '[ PROTOCOL: STANDBY_IDLE ]'}
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 dark:bg-[#1F2942] text-slate-700 dark:text-slate-300 font-mono text-[11px] font-bold border border-slate-200 dark:border-[#2D3A58]">
-            <Activity className="w-3 h-3 text-[#FF6D5A]" />
-            <span>CYCLE {currentCycle}/{settings.longBreakInterval}</span>
+          <div className="flex items-center gap-1.5 px-3 py-1 bg-[#02050c] text-[#00f0ff] font-techmono text-[11px] font-bold border border-[#00f0ff]/40 shadow-[0_0_10px_rgba(0,240,255,0.2)] cyber-glitch-hover">
+            <Activity className="w-3 h-3 text-[#00f0ff] animate-pulse" />
+            <span>CYCLE: 0{currentCycle}/0{settings.longBreakInterval}</span>
           </div>
         </div>
 
-        {/* SVG Progress Dial */}
-        <div className="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center my-2">
+        {/* Holographic Radar & Reticle Progress Dial */}
+        <div className="relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center my-3">
+          {/* Rotating Sci-Fi Targeting Outer Ring */}
+          <div className={`absolute inset-0 border border-[#00f0ff]/20 rounded-full ${isRunning ? 'animate-radar' : ''}`} />
+          <div className={`absolute inset-4 border border-dashed border-[#00f0ff]/30 rounded-full ${isRunning ? 'animate-radar-fast' : ''}`} />
+          
+          {/* Target Reticle Crosshairs */}
+          <div className="absolute w-full h-[1px] bg-gradient-to-r from-transparent via-[#00f0ff]/30 to-transparent pointer-events-none" />
+          <div className="absolute h-full w-[1px] bg-gradient-to-b from-transparent via-[#00f0ff]/30 to-transparent pointer-events-none" />
+
+          {/* Concentric Cardinal Marks (0°, 90°, 180°, 270°) */}
+          <span className="absolute top-1 text-[8px] font-techmono text-[#00f0ff]/50">000°</span>
+          <span className="absolute bottom-1 text-[8px] font-techmono text-[#00f0ff]/50">180°</span>
+          <span className="absolute left-1 text-[8px] font-techmono text-[#00f0ff]/50">270°</span>
+          <span className="absolute right-1 text-[8px] font-techmono text-[#00f0ff]/50">090°</span>
+
+          {/* SVG Progress Core */}
           <svg className="w-full h-full transform -rotate-90" viewBox="0 0 320 320">
-            {/* Background Ring */}
+            {/* Background Tech Track */}
             <circle
               cx="160"
               cy="160"
               r={radius}
-              className="text-slate-100 dark:text-[#1F2942]"
-              strokeWidth="8"
-              stroke="currentColor"
+              stroke="#0d1b38"
+              strokeWidth="6"
+              strokeDasharray="4 6"
               fill="transparent"
             />
-            {/* Active Glow Ring */}
+            {/* Active Neon Laser Stroke */}
             <circle
               cx="160"
               cy="160"
               r={radius}
-              stroke={themeConfig.progressStroke}
-              strokeWidth="8"
+              stroke={currentAccentHex}
+              strokeWidth="6"
               strokeDasharray={circumference}
               strokeDashoffset={strokeDashoffset}
-              strokeLinecap="round"
+              strokeLinecap="square"
               fill="transparent"
               className="transition-all duration-700 ease-out"
               style={{
-                filter: isRunning ? `drop-shadow(0 0 8px ${themeConfig.progressStroke}80)` : 'none'
+                filter: isRunning ? `drop-shadow(0 0 12px ${currentAccentHex})` : `drop-shadow(0 0 4px ${currentAccentHex}60)`
               }}
             />
           </svg>
 
-          {/* Center Digital Display */}
+          {/* Center Digital HUD Display */}
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
+            <span className="text-[10px] font-techmono text-[#00f0ff]/80 tracking-widest uppercase mb-0.5 animate-glitch">
+              [ NEURAL_TIME_REMAINING ]
+            </span>
+
             <div 
               id="timer-clock-digits"
-              className="text-5xl sm:text-6xl font-black tracking-tight text-slate-900 dark:text-white tabular-nums my-1 select-none font-mono"
+              className={`text-5xl sm:text-6xl font-black tracking-wider text-white font-orbitron tabular-nums my-1 select-none text-glow-cyan cyber-glitch-text ${isGlitching ? 'glitch-burst' : 'animate-glitch'}`}
+              data-text={formattedTime}
             >
-              {formatTime(timeLeft)}
+              {formattedTime}
             </div>
 
-            <p className="text-xs font-mono font-medium text-slate-500 dark:text-slate-400 mt-1">
-              {isRunning 
-                ? (mode === 'pomodoro' ? '• DEEP WORK FOCUS •' : '• BREAK INTERVAL •')
-                : 'READY TO START'}
-            </p>
+            <div className="flex items-center gap-1 text-[10px] font-techmono font-semibold px-2 py-0.5 rounded bg-[#02050c] border border-[#13274f] text-[#00ff88]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#00ff88] animate-pulse" />
+              <span>{isRunning ? (mode === 'pomodoro' ? 'SYNAPSE: SYNCHRONIZING' : 'SYNAPSE: RECHARGING') : 'READY FOR INPUT'}</span>
+            </div>
 
-            {/* Quick +/- 1 minute buttons */}
+            {/* Quick +/- HUD Calibration Buttons */}
             {!isRunning && (
-              <div className="flex items-center gap-2 mt-3">
+              <div className="flex items-center gap-1.5 mt-3">
+                <button
+                  onClick={() => adjustTime(-300)}
+                  className="px-2 py-0.5 bg-[#02050c] hover:bg-[#13274f] text-slate-300 hover:text-[#00f0ff] text-[10px] font-techmono transition-colors cursor-pointer border border-[#13274f] hover:border-[#00f0ff] cyber-glitch-hover"
+                  title="-5 Menit"
+                >
+                  -5M
+                </button>
                 <button
                   onClick={() => adjustTime(-60)}
-                  className="px-2 py-1 rounded-lg bg-slate-100 dark:bg-[#1F2942] hover:bg-slate-200 dark:hover:bg-[#283554] text-slate-600 dark:text-slate-300 text-xs font-mono transition-colors cursor-pointer border border-slate-200 dark:border-[#2D3A58]"
+                  className="px-2 py-0.5 bg-[#02050c] hover:bg-[#13274f] text-slate-300 hover:text-[#00f0ff] text-[10px] font-techmono transition-colors cursor-pointer border border-[#13274f] hover:border-[#00f0ff] cyber-glitch-hover"
                   title="-1 Menit"
                 >
-                  -1m
+                  -1M
                 </button>
                 <button
                   onClick={() => adjustTime(60)}
-                  className="px-2 py-1 rounded-lg bg-slate-100 dark:bg-[#1F2942] hover:bg-slate-200 dark:hover:bg-[#283554] text-slate-600 dark:text-slate-300 text-xs font-mono transition-colors cursor-pointer border border-slate-200 dark:border-[#2D3A58]"
+                  className="px-2 py-0.5 bg-[#02050c] hover:bg-[#13274f] text-slate-300 hover:text-[#00f0ff] text-[10px] font-techmono transition-colors cursor-pointer border border-[#13274f] hover:border-[#00f0ff] cyber-glitch-hover"
                   title="+1 Menit"
                 >
-                  +1m
+                  +1M
+                </button>
+                <button
+                  onClick={() => adjustTime(300)}
+                  className="px-2 py-0.5 bg-[#02050c] hover:bg-[#13274f] text-slate-300 hover:text-[#00f0ff] text-[10px] font-techmono transition-colors cursor-pointer border border-[#13274f] hover:border-[#00f0ff] cyber-glitch-hover"
+                  title="+5 Menit"
+                >
+                  +5M
                 </button>
               </div>
             )}
           </div>
         </div>
 
-        {/* Primary Controls */}
+        {/* Primary Cyberpunk HUD Actuation Controls */}
         <div className="flex items-center justify-center gap-3 sm:gap-4 my-4 w-full">
-          {/* Reset */}
+          {/* Abort / Reset */}
           <button
             id="timer-reset-btn"
             onClick={handleReset}
-            className="p-3.5 rounded-2xl bg-slate-100 dark:bg-[#1F2942] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-[#283554] border border-slate-200 dark:border-[#2D3A58] transition-all active:scale-95 cursor-pointer"
+            className="p-3.5 bg-[#02050c] text-slate-400 hover:text-[#ff2a5f] hover:bg-[#ff2a5f]/10 border border-[#13274f] hover:border-[#ff2a5f] transition-all active:scale-95 cursor-pointer hud-chamfer-btn shadow-[0_0_10px_rgba(0,0,0,0.5)] cyber-glitch-hover"
             title={`${t.reset} (R)`}
           >
             <RotateCcw className="w-5 h-5" />
@@ -382,22 +447,25 @@ export const TimerDisplay: React.FC<TimerDisplayProps> = ({
           {/* Main Action Trigger */}
           <button
             id="timer-start-pause-btn"
-            onClick={handleToggleTimer}
-            className={`px-8 py-4 rounded-2xl font-bold text-base sm:text-lg shadow-xl flex items-center justify-center gap-3 transition-all active:scale-95 cursor-pointer min-w-[190px] ${
+            onClick={() => {
+              triggerGlitchBurst();
+              handleToggleTimer();
+            }}
+            className={`px-8 py-3.5 font-orbitron font-extrabold text-sm sm:text-base tracking-wider flex items-center justify-center gap-3 transition-all active:scale-95 cursor-pointer min-w-[200px] hud-chamfer cyber-glitch-hover ${
               isRunning
-                ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-slate-900/20'
-                : 'bg-[#FF6D5A] hover:bg-[#ff5640] text-white shadow-[#FF6D5A]/30 ring-1 ring-[#FF6D5A]/50'
+                ? 'bg-[#ffaa00] text-[#02050c] shadow-[0_0_25px_rgba(255,170,0,0.5)]'
+                : 'bg-[#00f0ff] hover:bg-[#38f4ff] text-[#02050c] shadow-[0_0_25px_rgba(0,240,255,0.5)] border-t border-white/40'
             }`}
           >
             {isRunning ? (
               <>
-                <Pause className="w-5 h-5 fill-current" />
-                <span>{t.pause}</span>
+                <Pause className="w-4 h-4 fill-current" />
+                <span>HALT PROTOCOL</span>
               </>
             ) : (
               <>
-                <Play className="w-5 h-5 fill-current ml-0.5" />
-                <span>{t.start} Flow</span>
+                <Play className="w-4 h-4 fill-current ml-0.5" />
+                <span>EXECUTE CYCLE</span>
               </>
             )}
           </button>
@@ -406,7 +474,7 @@ export const TimerDisplay: React.FC<TimerDisplayProps> = ({
           <button
             id="timer-skip-btn"
             onClick={handleSkip}
-            className="p-3.5 rounded-2xl bg-slate-100 dark:bg-[#1F2942] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-[#283554] border border-slate-200 dark:border-[#2D3A58] transition-all active:scale-95 cursor-pointer"
+            className="p-3.5 bg-[#02050c] text-slate-400 hover:text-[#00ff88] hover:bg-[#00ff88]/10 border border-[#13274f] hover:border-[#00ff88] transition-all active:scale-95 cursor-pointer hud-chamfer-btn shadow-[0_0_10px_rgba(0,0,0,0.5)] cyber-glitch-hover"
             title={`${t.skip} (S)`}
           >
             <SkipForward className="w-5 h-5" />
@@ -414,74 +482,75 @@ export const TimerDisplay: React.FC<TimerDisplayProps> = ({
         </div>
 
         {/* Shortcuts Tag */}
-        <div className="text-center text-[11px] font-mono text-slate-400 dark:text-slate-500">
-          <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-[#1F2942] border border-slate-200 dark:border-[#283248] text-[10px] mr-1">SPACE</span> {t.start} / {t.pause} • <span className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-[#1F2942] border border-slate-200 dark:border-[#283248] text-[10px]">R</span> {t.reset}
+        <div className="text-center text-[10px] font-techmono text-slate-500">
+          <span className="px-1.5 py-0.5 bg-[#02050c] border border-[#13274f] text-[#00f0ff] mr-1">[SPACE]</span> EXEC / HALT • <span className="px-1.5 py-0.5 bg-[#02050c] border border-[#13274f] text-[#00f0ff] mx-1">[R]</span> RESET • <span className="px-1.5 py-0.5 bg-[#02050c] border border-[#13274f] text-[#00f0ff] ml-1">[S]</span> SKIP
         </div>
       </div>
 
-      {/* Active Workflow Task Node Card */}
-      <div className="w-full mt-4 bg-white dark:bg-[#141B2D] rounded-2xl p-4 border border-slate-200 dark:border-[#283248] shadow-xs">
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6D5A]" />
-            CURRENT ACTIVE TASK
+      {/* Active Target Task Node HUD Frame */}
+      <div className="w-full mt-4 bg-[#050a16] p-4 border border-[#13274f] hud-card">
+        <div className="flex items-center justify-between mb-2 pb-1.5 border-b border-[#13274f]/70">
+          <span className="text-[10px] font-techmono font-bold uppercase tracking-wider text-[#00f0ff] flex items-center gap-1.5">
+            <Target className="w-3.5 h-3.5 text-[#00f0ff]" />
+            ACTIVE TARGET NODE
           </span>
           <button
             onClick={onOpenTaskManager}
-            className="text-xs font-semibold text-[#FF6D5A] hover:underline cursor-pointer flex items-center gap-1"
+            className="text-xs font-chakra font-semibold text-[#00ff88] hover:text-[#38ffa0] hover:underline cursor-pointer flex items-center gap-1"
           >
-            <span>{activeTask ? 'Ganti Tugas' : t.selectTask}</span>
+            <span>{activeTask ? 'SWAP TARGET' : t.selectTask}</span>
             <ArrowRight className="w-3 h-3" />
           </button>
         </div>
 
         {activeTask ? (
-          <div className="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 dark:bg-[#1A2238] border border-slate-200 dark:border-[#283248]">
+          <div className="flex items-center justify-between p-3 bg-[#02050c] border border-[#00f0ff]/30 hud-chamfer">
             <div className="flex items-start gap-3 flex-1 min-w-0 mr-3">
               <button
                 onClick={() => onToggleTaskComplete(activeTask.id)}
-                className="mt-0.5 text-slate-400 hover:text-[#24C789] transition-colors cursor-pointer"
+                className="mt-0.5 text-slate-500 hover:text-[#00ff88] transition-colors cursor-pointer"
                 title={t.markComplete}
               >
-                <CheckCircle2 className={`w-5 h-5 ${activeTask.isCompleted ? 'text-[#24C789] fill-[#24C789]/20' : ''}`} />
+                <CheckCircle2 className={`w-5 h-5 ${activeTask.isCompleted ? 'text-[#00ff88] fill-[#00ff88]/20' : ''}`} />
               </button>
               <div className="min-w-0 flex-1">
-                <p className={`text-sm font-bold text-slate-900 dark:text-white truncate ${activeTask.isCompleted ? 'line-through text-slate-400' : ''}`}>
+                <p className={`text-sm font-chakra font-bold text-white truncate ${activeTask.isCompleted ? 'line-through text-slate-500' : ''}`}>
                   {activeTask.title}
                 </p>
                 {activeTask.notes && (
-                  <p className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
-                    {activeTask.notes}
+                  <p className="text-xs font-techmono text-slate-400 truncate mt-0.5">
+                    // {activeTask.notes}
                   </p>
                 )}
               </div>
             </div>
 
-            {/* Pomodoro counter for task */}
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-[#141B2D] border border-slate-200 dark:border-[#283248] text-xs font-mono font-bold shrink-0 text-[#FF6D5A]">
-              <span>🍅</span>
+            {/* Neural Synapse Counter for Task */}
+            <div className="flex items-center gap-1.5 px-2.5 py-1 bg-[#050a16] border border-[#00f0ff]/40 text-xs font-techmono font-bold shrink-0 text-[#00f0ff]">
+              <Cpu className="w-3.5 h-3.5 text-[#00f0ff]" />
               <span>
-                {activeTask.completedPomodoros}/{activeTask.estPomodoros}
+                {activeTask.completedPomodoros}/{activeTask.estPomodoros} SYNAPSES
               </span>
             </div>
           </div>
         ) : (
           <div 
             onClick={onOpenTaskManager}
-            className="flex items-center justify-between p-3.5 rounded-xl border border-dashed border-slate-300 dark:border-[#2D3A58] text-slate-500 dark:text-slate-400 hover:border-[#FF6D5A]/60 transition-colors cursor-pointer text-xs"
+            className="flex items-center justify-between p-3.5 border border-dashed border-[#13274f] text-slate-400 hover:border-[#00f0ff]/60 hover:text-[#00f0ff] transition-colors cursor-pointer text-xs font-techmono"
           >
-            <span>{t.noActiveTask}</span>
-            <span className="font-bold text-[#FF6D5A] flex items-center gap-1">
-              + {t.addTask}
+            <span>[ NO_ACTIVE_TARGET_ASSIGNED ]</span>
+            <span className="font-bold text-[#00f0ff] flex items-center gap-1">
+              + ASSIGN TARGET
             </span>
           </div>
         )}
       </div>
 
-      {/* Motivational Automation Quote */}
-      <div className="mt-4 text-center px-4 py-2 text-xs text-slate-500 dark:text-slate-400 font-mono">
+      {/* Neural Matrix Motivational Stream */}
+      <div className="mt-3 text-center px-4 py-1.5 text-xs text-[#00ff88]/80 font-techmono tracking-wider">
         // {mode === 'pomodoro' ? t.focusQuote : t.breakQuote}
       </div>
     </div>
   );
 };
+

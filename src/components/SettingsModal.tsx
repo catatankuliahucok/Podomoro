@@ -17,7 +17,10 @@ import {
   Download,
   Wifi,
   WifiOff,
-  CheckCircle2
+  CheckCircle2,
+  Terminal,
+  Cpu,
+  Zap
 } from 'lucide-react';
 import { 
   AlarmSoundType, 
@@ -74,61 +77,63 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   };
 
   const alarmOptions: { id: AlarmSoundType; label: string }[] = [
-    { id: 'chime', label: 'Melodic Marimba (Default)' },
-    { id: 'bell', label: 'Tibetan Singing Bell' },
-    { id: 'digital', label: 'Modern Digital Beep' },
-    { id: 'gong', label: 'Deep Zen Gong' },
-    { id: 'zen', label: 'Soothing Harmonic Pulse' },
+    { id: 'chime', label: 'Quantum Resonator (Harmonic)' },
+    { id: 'bell', label: 'Tibetan Synth Bell' },
+    { id: 'digital', label: 'Cyber Cybernetic Beep' },
+    { id: 'gong', label: 'Deep Abyss Gong' },
+    { id: 'zen', label: 'Neural Matrix Pulse' },
   ];
 
   const ambientOptions: { id: AmbientSoundType; label: string; icon: string }[] = [
-    { id: 'none', label: t.ambientNone, icon: '🔇' },
-    { id: 'whitenoise', label: t.ambientWhitenoise, icon: '📻' },
-    { id: 'rain', label: t.ambientRain, icon: '🌧️' },
-    { id: 'cafe', label: t.ambientCafe, icon: '☕' },
-    { id: 'forest', label: t.ambientForest, icon: '🌲' },
-    { id: 'waves', label: t.ambientWaves, icon: '🌊' },
+    { id: 'none', label: 'MUTED', icon: '🔇' },
+    { id: 'whitenoise', label: 'COSMIC STATIC', icon: '📻' },
+    { id: 'rain', label: 'NEON RAIN', icon: '🌧️' },
+    { id: 'cafe', label: 'CYBER CAFE', icon: '☕' },
+    { id: 'forest', label: 'SYNTH BIOSWAMP', icon: '🌲' },
+    { id: 'waves', label: 'ETHER WAVES', icon: '🌊' },
   ];
 
   const themeOptions: { id: ColorTheme; label: string; color: string }[] = [
-    { id: 'tomato', label: 'Coral', color: 'bg-[#FF6D5A]' },
-    { id: 'forest', label: 'Automation Green', color: 'bg-[#24C789]' },
-    { id: 'twilight', label: 'Workflow Purple', color: 'bg-[#7E5BEF]' },
-    { id: 'ocean', label: 'Data Cyan', color: 'bg-[#00B4D8]' },
-    { id: 'minimal', label: 'Monochrome', color: 'bg-slate-700' },
+    { id: 'cyberpunk', label: 'Cyber Abyss (Cyan)', color: 'bg-[#00f0ff]' },
+    { id: 'synapse', label: 'Emerald Synapse (Green)', color: 'bg-[#00ff88]' },
+    { id: 'fuchsia', label: 'Fuchsia Pulse (Magenta)', color: 'bg-[#d946ef]' },
+    { id: 'amber', label: 'Amber Overload (Orange)', color: 'bg-[#ffaa00]' },
+    { id: 'tomato', label: 'Crimson Plasma', color: 'bg-[#ff4b4b]' },
+    { id: 'ocean', label: 'Deep Matrix Blue', color: 'bg-[#00b4d8]' },
+    { id: 'minimal', label: 'Stealth Monochrome', color: 'bg-slate-400' },
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
       <div 
         className="fixed inset-0"
         onClick={onClose}
       />
-      <div className="relative w-full max-w-lg bg-white dark:bg-[#141B2D] rounded-3xl shadow-2xl shadow-black/50 border border-slate-200 dark:border-[#283248] max-h-[90vh] flex flex-col overflow-hidden z-10 animate-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-xl bg-[#050a16] shadow-[0_0_50px_rgba(0,240,255,0.25)] border-2 border-[#00f0ff] max-h-[90vh] flex flex-col overflow-hidden z-10 hud-card animate-in zoom-in-95 duration-200">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-[#283248] shrink-0">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#13274f] shrink-0 bg-[#02050c]">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-[#FF6D5A]/10 text-[#FF6D5A] border border-[#FF6D5A]/25">
+            <div className="p-2 bg-[#00f0ff]/10 text-[#00f0ff] border border-[#00f0ff]/30">
               <SlidersHorizontal className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="font-black text-lg text-slate-900 dark:text-white">
-                  {t.settings}
+                <h2 className="font-orbitron font-extrabold text-base sm:text-lg text-white text-glow-cyan">
+                  {settings.language === 'id' ? 'KONFIGURASI SISTEM HUD' : 'HUD SYSTEM CONFIG'}
                 </h2>
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#FF6D5A]/15 text-[#FF6D5A] border border-[#FF6D5A]/30">
-                  PARAMS
+                <span className="px-2 py-0.5 text-[9px] font-techmono font-bold bg-[#00f0ff]/15 text-[#00f0ff] border border-[#00f0ff]/40">
+                  SYS_PARAM
                 </span>
               </div>
-              <p className="text-xs font-mono text-slate-500 dark:text-slate-400">
-                // WORKFLOW ENGINE & ENVIRONMENT PREFERENCES
+              <p className="text-xs font-techmono text-slate-400">
+                // NEURAL ENGINE PARAMETERS & SYNAPSE CHRONOMETRY
               </p>
             </div>
           </div>
 
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#1F2942] transition-colors cursor-pointer"
+            className="p-1.5 text-slate-400 hover:text-[#ff2a5f] hover:bg-[#ff2a5f]/10 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -138,15 +143,15 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         <div className="p-6 space-y-6 overflow-y-auto custom-scrollbar">
           {/* Section 1: Timer Durations */}
           <div>
-            <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#FF6D5A] mb-3 flex items-center gap-2">
-              <span>⏱️</span>
-              <span>{t.timerSettings}</span>
+            <h3 className="text-xs font-orbitron font-bold uppercase tracking-wider text-[#00f0ff] mb-3 flex items-center gap-2">
+              <Terminal className="w-4 h-4 text-[#00f0ff]" />
+              <span>[ 01_SYNAPSE_CHRONO_DURATIONS ]</span>
             </h3>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div>
-                <label className="block text-[11px] font-mono font-bold uppercase text-slate-700 dark:text-slate-300 mb-1">
-                  {t.pomodoro} (m)
+                <label className="block text-[10px] font-techmono font-bold uppercase text-slate-300 mb-1">
+                  FOCUS (MIN)
                 </label>
                 <input
                   type="number"
@@ -154,13 +159,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   max={90}
                   value={settings.pomodoroTime}
                   onChange={(e) => updateSetting('pomodoroTime', Math.max(1, parseInt(e.target.value, 10) || 1))}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0E1322] border border-slate-200 dark:border-[#283248] text-sm font-mono font-black text-slate-900 dark:text-white focus:ring-2 focus:ring-[#FF6D5A]/40"
+                  className="w-full px-3 py-2 bg-[#02050c] border border-[#13274f] text-sm font-techmono font-bold text-[#00f0ff] focus:border-[#00f0ff] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-mono font-bold uppercase text-slate-700 dark:text-slate-300 mb-1">
-                  Istirahat (m)
+                <label className="block text-[10px] font-techmono font-bold uppercase text-slate-300 mb-1">
+                  RECHARGE (MIN)
                 </label>
                 <input
                   type="number"
@@ -168,13 +173,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   max={30}
                   value={settings.shortBreakTime}
                   onChange={(e) => updateSetting('shortBreakTime', Math.max(1, parseInt(e.target.value, 10) || 1))}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0E1322] border border-slate-200 dark:border-[#283248] text-sm font-mono font-black text-slate-900 dark:text-white focus:ring-2 focus:ring-[#FF6D5A]/40"
+                  className="w-full px-3 py-2 bg-[#02050c] border border-[#13274f] text-sm font-techmono font-bold text-[#00ff88] focus:border-[#00ff88] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-mono font-bold uppercase text-slate-700 dark:text-slate-300 mb-1">
-                  Istirahat Pjg (m)
+                <label className="block text-[10px] font-techmono font-bold uppercase text-slate-300 mb-1">
+                  DEEP SLEEP (MIN)
                 </label>
                 <input
                   type="number"
@@ -182,13 +187,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   max={60}
                   value={settings.longBreakTime}
                   onChange={(e) => updateSetting('longBreakTime', Math.max(1, parseInt(e.target.value, 10) || 1))}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0E1322] border border-slate-200 dark:border-[#283248] text-sm font-mono font-black text-slate-900 dark:text-white focus:ring-2 focus:ring-[#FF6D5A]/40"
+                  className="w-full px-3 py-2 bg-[#02050c] border border-[#13274f] text-sm font-techmono font-bold text-[#d946ef] focus:border-[#d946ef] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-mono font-bold uppercase text-slate-700 dark:text-slate-300 mb-1">
-                  Interval Sesi
+                <label className="block text-[10px] font-techmono font-bold uppercase text-slate-300 mb-1">
+                  CYCLE CADENCE
                 </label>
                 <input
                   type="number"
@@ -196,34 +201,34 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   max={10}
                   value={settings.longBreakInterval}
                   onChange={(e) => updateSetting('longBreakInterval', Math.max(2, parseInt(e.target.value, 10) || 4))}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0E1322] border border-slate-200 dark:border-[#283248] text-sm font-mono font-black text-slate-900 dark:text-white focus:ring-2 focus:ring-[#FF6D5A]/40"
+                  className="w-full px-3 py-2 bg-[#02050c] border border-[#13274f] text-sm font-techmono font-bold text-white focus:border-[#00f0ff] focus:outline-none"
                 />
               </div>
             </div>
 
             {/* Auto Start Toggles */}
             <div className="mt-3.5 space-y-2">
-              <label className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-[#0E1322] border border-slate-200/80 dark:border-[#283248] cursor-pointer">
-                <span className="text-xs font-mono font-semibold text-slate-800 dark:text-slate-200">
-                  {t.autoStartBreaks}
+              <label className="flex items-center justify-between p-3 bg-[#02050c] border border-[#13274f] cursor-pointer hover:border-[#00f0ff]/40">
+                <span className="text-xs font-techmono font-bold text-slate-300">
+                  // AUTO_ACTUATE_RECHARGE_CYCLES
                 </span>
                 <input
                   type="checkbox"
                   checked={settings.autoStartBreaks}
                   onChange={(e) => updateSetting('autoStartBreaks', e.target.checked)}
-                  className="w-4 h-4 rounded text-[#FF6D5A] accent-[#FF6D5A] cursor-pointer"
+                  className="w-4 h-4 accent-[#00f0ff] cursor-pointer"
                 />
               </label>
 
-              <label className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-[#0E1322] border border-slate-200/80 dark:border-[#283248] cursor-pointer">
-                <span className="text-xs font-mono font-semibold text-slate-800 dark:text-slate-200">
-                  {t.autoStartPomodoros}
+              <label className="flex items-center justify-between p-3 bg-[#02050c] border border-[#13274f] cursor-pointer hover:border-[#00f0ff]/40">
+                <span className="text-xs font-techmono font-bold text-slate-300">
+                  // AUTO_ENGAGE_NEURAL_FOCUS
                 </span>
                 <input
                   type="checkbox"
                   checked={settings.autoStartPomodoros}
                   onChange={(e) => updateSetting('autoStartPomodoros', e.target.checked)}
-                  className="w-4 h-4 rounded text-[#FF6D5A] accent-[#FF6D5A] cursor-pointer"
+                  className="w-4 h-4 accent-[#00f0ff] cursor-pointer"
                 />
               </label>
             </div>
@@ -231,31 +236,31 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
           {/* Section 2: Audio & Alarm */}
           <div>
-            <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#FF6D5A] mb-3 flex items-center gap-2">
-              <Volume2 className="w-4 h-4" />
-              <span>{t.sounds}</span>
+            <h3 className="text-xs font-orbitron font-bold uppercase tracking-wider text-[#00f0ff] mb-3 flex items-center gap-2">
+              <Volume2 className="w-4 h-4 text-[#00f0ff]" />
+              <span>[ 02_SONIC_HARMONICS_&_SYNTH ]</span>
             </h3>
 
             {/* Alarm Sound Picker */}
             <div className="space-y-2 mb-4">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-mono font-bold uppercase text-slate-700 dark:text-slate-300">
-                  {t.alarmSound}
+                <label className="text-xs font-techmono font-bold uppercase text-slate-300">
+                  NOTIFICATION SYNTHESIS FREQUENCY
                 </label>
                 <button
                   type="button"
                   onClick={handleTestAlarm}
-                  className="text-xs font-mono font-bold text-[#FF6D5A] hover:underline flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-techmono font-bold text-[#00f0ff] hover:underline flex items-center gap-1 cursor-pointer"
                 >
                   <Play className="w-3 h-3 fill-current" />
-                  <span>{t.testSound}</span>
+                  <span>TEST WAVEFORM</span>
                 </button>
               </div>
 
               <select
                 value={settings.alarmSound}
                 onChange={(e) => updateSetting('alarmSound', e.target.value as AlarmSoundType)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0E1322] border border-slate-200 dark:border-[#283248] text-sm font-mono font-bold text-slate-900 dark:text-white"
+                className="w-full px-3.5 py-2.5 bg-[#02050c] border border-[#13274f] text-xs font-techmono font-bold text-[#00f0ff] focus:border-[#00f0ff] focus:outline-none"
               >
                 {alarmOptions.map((opt) => (
                   <option key={opt.id} value={opt.id}>
@@ -267,9 +272,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
             {/* Alarm Volume */}
             <div className="mb-4">
-              <div className="flex justify-between text-xs font-mono text-slate-600 dark:text-slate-400 mb-1">
-                <span>{t.alarmVolume}</span>
-                <span className="font-bold">{Math.round(settings.alarmVolume * 100)}%</span>
+              <div className="flex justify-between text-xs font-techmono text-slate-400 mb-1">
+                <span>GAIN LEVEL</span>
+                <span className="font-bold text-[#00f0ff]">{Math.round(settings.alarmVolume * 100)}%</span>
               </div>
               <input
                 type="range"
@@ -278,14 +283,14 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 step="0.05"
                 value={settings.alarmVolume}
                 onChange={(e) => updateSetting('alarmVolume', parseFloat(e.target.value))}
-                className="w-full h-2 bg-slate-200 dark:bg-[#0E1322] rounded-lg appearance-none cursor-pointer accent-[#FF6D5A]"
+                className="w-full h-2 bg-[#02050c] rounded-none appearance-none cursor-pointer accent-[#00f0ff] border border-[#13274f]"
               />
             </div>
 
             {/* Ambient Sound Selection */}
             <div className="space-y-2">
-              <label className="text-xs font-mono font-bold uppercase text-slate-700 dark:text-slate-300 block">
-                {t.ambientSound} (White Noise)
+              <label className="text-xs font-techmono font-bold uppercase text-slate-300 block">
+                AMBIENT ISOCHRONIC GENERATOR
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                 {ambientOptions.map((opt) => (
@@ -293,13 +298,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     key={opt.id}
                     type="button"
                     onClick={() => updateSetting('ambientSound', opt.id)}
-                    className={`flex items-center gap-2 p-2.5 rounded-xl border text-xs font-mono font-semibold transition-all cursor-pointer ${
+                    className={`flex items-center gap-2 p-2.5 border text-xs font-techmono font-bold transition-all cursor-pointer hud-chamfer-btn ${
                       settings.ambientSound === opt.id
-                        ? 'bg-[#FF6D5A]/15 text-[#FF6D5A] border-[#FF6D5A]/40 ring-2 ring-[#FF6D5A]/20'
-                        : 'bg-slate-50 dark:bg-[#0E1322] text-slate-700 dark:text-slate-300 border-slate-200 dark:border-[#283248] hover:bg-slate-100 dark:hover:bg-[#1F2942]'
+                        ? 'bg-[#00f0ff] text-[#02050c] border-[#00f0ff] shadow-[0_0_12px_rgba(0,240,255,0.4)]'
+                        : 'bg-[#02050c] text-slate-400 border-[#13274f] hover:border-[#00f0ff]/40 hover:text-white'
                     }`}
                   >
-                    <span className="text-base">{opt.icon}</span>
+                    <span className="text-sm">{opt.icon}</span>
                     <span className="truncate">{opt.label}</span>
                   </button>
                 ))}
@@ -309,9 +314,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
           {/* Section 3: Theme & Appearance */}
           <div>
-            <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#FF6D5A] mb-3 flex items-center gap-2">
-              <Palette className="w-4 h-4" />
-              <span>{t.themeAndDisplay}</span>
+            <h3 className="text-xs font-orbitron font-bold uppercase tracking-wider text-[#00f0ff] mb-3 flex items-center gap-2">
+              <Palette className="w-4 h-4 text-[#00f0ff]" />
+              <span>[ 03_NEURAL_VISUAL_MATRIX ]</span>
             </h3>
 
             {/* Theme Colors */}
@@ -321,42 +326,55 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   key={opt.id}
                   type="button"
                   onClick={() => updateSetting('theme', opt.id)}
-                  className={`flex items-center gap-2.5 p-2.5 rounded-xl border text-xs font-mono font-semibold transition-all cursor-pointer ${
+                  className={`flex items-center gap-2.5 p-2.5 border text-xs font-techmono font-bold transition-all cursor-pointer hud-chamfer-btn ${
                     settings.theme === opt.id
-                      ? 'bg-slate-100 dark:bg-[#1F2942] border-[#FF6D5A] ring-2 ring-[#FF6D5A]/20 text-[#FF6D5A]'
-                      : 'bg-slate-50 dark:bg-[#0E1322] border-slate-200 dark:border-[#283248] hover:bg-slate-100 dark:hover:bg-[#1F2942] text-slate-700 dark:text-slate-300'
+                      ? 'bg-[#00f0ff]/15 border-[#00f0ff] text-[#00f0ff] shadow-[0_0_10px_rgba(0,240,255,0.3)]'
+                      : 'bg-[#02050c] border-[#13274f] text-slate-400 hover:text-white hover:border-[#00f0ff]/30'
                   }`}
                 >
-                  <span className={`w-3.5 h-3.5 rounded-full ${opt.color} shrink-0`} />
+                  <span className={`w-3 h-3 ${opt.color} shrink-0 shadow-[0_0_5px_currentColor]`} />
                   <span className="truncate">{opt.label}</span>
                 </button>
               ))}
             </div>
 
-            {/* Language & Dark Mode */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <label className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-[#0E1322] border border-slate-200/80 dark:border-[#283248] cursor-pointer">
-                <span className="text-xs font-mono font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-2">
-                  <Moon className="w-4 h-4 text-slate-500" />
-                  <span>{t.darkMode}</span>
+            {/* Language, Dark Mode & Glitch FX */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <label className="flex items-center justify-between p-3 bg-[#02050c] border border-[#13274f] cursor-pointer hover:border-[#00f0ff]/40">
+                <span className="text-xs font-techmono font-bold text-slate-300 flex items-center gap-2">
+                  <Moon className="w-4 h-4 text-[#00f0ff]" />
+                  <span>DARK MATRIX</span>
                 </span>
                 <input
                   type="checkbox"
                   checked={settings.darkMode}
                   onChange={(e) => updateSetting('darkMode', e.target.checked)}
-                  className="w-4 h-4 rounded text-[#FF6D5A] accent-[#FF6D5A] cursor-pointer"
+                  className="w-4 h-4 accent-[#00f0ff] cursor-pointer"
                 />
               </label>
 
-              <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#0E1322] border border-slate-200/80 dark:border-[#283248] flex items-center justify-between">
-                <span className="text-xs font-mono font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-2">
-                  <Globe className="w-4 h-4 text-slate-500" />
-                  <span>{t.language}</span>
+              <label className="flex items-center justify-between p-3 bg-[#02050c] border border-[#13274f] cursor-pointer hover:border-[#00f0ff]/40">
+                <span className="text-xs font-techmono font-bold text-slate-300 flex items-center gap-2">
+                  <Zap className="w-4 h-4 text-[#00ff88]" />
+                  <span>GLITCH FX</span>
+                </span>
+                <input
+                  type="checkbox"
+                  checked={settings.glitchEffects ?? true}
+                  onChange={(e) => updateSetting('glitchEffects', e.target.checked)}
+                  className="w-4 h-4 accent-[#00ff88] cursor-pointer"
+                />
+              </label>
+
+              <div className="p-3 bg-[#02050c] border border-[#13274f] flex items-center justify-between">
+                <span className="text-xs font-techmono font-bold text-slate-300 flex items-center gap-2">
+                  <Globe className="w-4 h-4 text-[#00f0ff]" />
+                  <span>LANGUAGE</span>
                 </span>
                 <select
                   value={settings.language}
                   onChange={(e) => updateSetting('language', e.target.value as Language)}
-                  className="text-xs font-mono font-bold bg-white dark:bg-[#141B2D] border border-slate-200 dark:border-[#283248] rounded-lg px-2 py-1 text-slate-900 dark:text-white"
+                  className="text-xs font-techmono font-bold bg-[#050a16] border border-[#13274f] px-2 py-1 text-[#00f0ff] focus:outline-none focus:border-[#00f0ff]"
                 >
                   <option value="id">Bahasa Indonesia</option>
                   <option value="en">English</option>
@@ -367,52 +385,52 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
           {/* Section 4: PWA Installation & Offline Capabilities */}
           <div>
-            <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#FF6D5A] mb-3 flex items-center gap-2">
-              <Smartphone className="w-4 h-4" />
-              <span>Progressive Web App (PWA) & Offline</span>
+            <h3 className="text-xs font-orbitron font-bold uppercase tracking-wider text-[#00f0ff] mb-3 flex items-center gap-2">
+              <Smartphone className="w-4 h-4 text-[#00f0ff]" />
+              <span>[ 04_PWA_DEVICE_DEPLOYMENT_&_OFFLINE ]</span>
             </h3>
 
-            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#0E1322] border border-slate-200 dark:border-[#283248] space-y-3">
+            <div className="p-4 bg-[#02050c] border border-[#13274f] space-y-3 hud-chamfer">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#FF6D5A]/10 text-[#FF6D5A] border border-[#FF6D5A]/25 flex items-center justify-center font-bold">
+                  <div className="w-8 h-8 bg-[#00f0ff]/10 text-[#00f0ff] border border-[#00f0ff]/30 flex items-center justify-center font-bold">
                     <Download className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-slate-900 dark:text-white">
-                      Status Instalasi & Offline Cache
+                    <h4 className="text-xs font-orbitron font-bold text-white">
+                      OFFLINE CACHE & APPARATUS DEPLOYMENT
                     </h4>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">
-                      Service Worker: Aktif • Cache: v1.0.0
+                    <p className="text-[10px] text-slate-400 font-techmono">
+                      Service Worker: ACTIVE • Cache Engine: v1.0.0
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className={`px-2 py-1 rounded-lg text-[10px] font-mono font-bold flex items-center gap-1 ${
+                  <span className={`px-2 py-1 text-[10px] font-techmono font-bold flex items-center gap-1 border ${
                     isOnline 
-                      ? 'bg-[#24C789]/15 text-[#24C789] border border-[#24C789]/30'
-                      : 'bg-amber-500/15 text-amber-500 border border-amber-500/30'
+                      ? 'bg-[#00ff88]/15 text-[#00ff88] border-[#00ff88]/40'
+                      : 'bg-[#ffaa00]/15 text-[#ffaa00] border-[#ffaa00]/40'
                   }`}>
                     {isOnline ? <Wifi className="w-3 h-3" /> : <WifiOff className="w-3 h-3" />}
-                    <span>{isOnline ? 'ONLINE' : 'OFFLINE'}</span>
+                    <span>{isOnline ? 'LINK_ONLINE' : 'AIR_GAPPED'}</span>
                   </span>
 
                   {isInstalled && (
-                    <span className="px-2 py-1 rounded-lg bg-[#7E5BEF]/15 text-[#7E5BEF] border border-[#7E5BEF]/30 text-[10px] font-mono font-bold flex items-center gap-1">
+                    <span className="px-2 py-1 bg-[#d946ef]/15 text-[#d946ef] border border-[#d946ef]/40 text-[10px] font-techmono font-bold flex items-center gap-1">
                       <CheckCircle2 className="w-3 h-3" />
-                      <span>INSTALLED</span>
+                      <span>STANDALONE</span>
                     </span>
                   )}
                 </div>
               </div>
 
-              <div className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed space-y-1">
+              <div className="text-[11px] font-techmono text-slate-400 leading-relaxed space-y-1">
                 <p>
-                  • <strong>Akses Tanpa Internet:</strong> Timer, algoritma audio sintesis, dan manajemen antrean tugas dapat berjalan offline secara utuh.
+                  • <strong>Air-Gapped Offline Mode:</strong> Chronometer, synth audio synthesizer, and task neural storage operate completely offline.
                 </p>
                 <p>
-                  • <strong>Instalasi Perangkat:</strong> Pasang aplikasi ke layar utama (Home Screen / Taskbar) agar terbuka sebagai aplikasi native mandiri.
+                  • <strong>Device Standalone:</strong> Install directly onto Home Screen / Taskbar for dedicated frame execution.
                 </p>
               </div>
 
@@ -427,10 +445,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                         alert(settings.language === 'id' ? 'Untuk menginstal pada desktop/Android: buka menu browser (titik tiga) lalu pilih "Install App / Pasang Aplikasi". Pada iOS Safari: pilih Share lalu "Add to Home Screen".' : 'To install: use your browser menu and choose "Install App", or on iOS Safari tap Share > "Add to Home Screen".');
                       }
                     }}
-                    className="w-full sm:w-auto px-4 py-2 rounded-xl bg-[#FF6D5A] hover:bg-[#ff5640] text-white text-xs font-mono font-bold shadow-sm shadow-[#FF6D5A]/25 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full sm:w-auto px-4 py-2 bg-[#00f0ff] hover:bg-[#4df5ff] text-[#02050c] text-xs font-orbitron font-bold shadow-[0_0_15px_rgba(0,240,255,0.4)] transition-all flex items-center justify-center gap-2 cursor-pointer hud-chamfer-btn"
                   >
                     <Download className="w-3.5 h-3.5" />
-                    <span>{canInstall ? 'Install Podomoro ke Perangkat' : 'Petunjuk Pemasangan PWA'}</span>
+                    <span>{canInstall ? 'INSTALL APPARATUS TO DEVICE' : 'PWA INSTALLATION INSTRUCTIONS'}</span>
                   </button>
                 </div>
               )}
@@ -439,23 +457,24 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 bg-slate-50 dark:bg-[#0E1322] border-t border-slate-100 dark:border-[#283248] flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
-          <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono text-center sm:text-left">
-            <div>// PODOMORO AUTOMATION v1.0</div>
-            <div className="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5">
-              Dibuat @2026: <span className="text-slate-700 dark:text-slate-300 font-bold">Ucok, S.Kom., MT</span> (email: emailsinaga@gmail.com)
+        <div className="px-6 py-4 bg-[#02050c] border-t border-[#13274f] flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
+          <div className="text-[11px] text-slate-400 font-techmono text-center sm:text-left">
+            <div className="text-[#00f0ff] font-bold">// CYBERPUNK HUD SCI-FI NEURAL MATRIX v2.6</div>
+            <div className="text-[10px] text-slate-400 mt-0.5">
+              Dibuat @2026: <span className="text-white font-bold">Ucok, S.Kom., MT</span> (email: emailsinaga@gmail.com)
             </div>
           </div>
           <button
             onClick={onClose}
-            className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#FF6D5A] hover:bg-[#ff5640] text-white text-xs font-bold shadow-md shadow-[#FF6D5A]/25 transition-all active:scale-95 cursor-pointer w-full sm:w-auto justify-center"
+            className="flex items-center gap-1.5 px-5 py-2 bg-[#00ff88] hover:bg-[#38ffa0] text-[#02050c] text-xs font-orbitron font-bold shadow-[0_0_15px_rgba(0,255,136,0.4)] transition-all active:scale-95 cursor-pointer w-full sm:w-auto justify-center hud-chamfer-btn"
           >
             <Check className="w-4 h-4" />
-            <span>Tutup & Simpan</span>
+            <span>COMMIT & CLOSE</span>
           </button>
         </div>
       </div>
     </div>
   );
 };
+
 

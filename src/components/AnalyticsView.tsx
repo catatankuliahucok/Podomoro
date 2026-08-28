@@ -10,7 +10,10 @@ import {
   Calendar,
   Activity,
   Terminal,
-  Cpu
+  Cpu,
+  Radio,
+  Layers,
+  Zap
 } from 'lucide-react';
 import { FocusSessionLog, Language, Task } from '../types';
 import { translations } from '../utils/translations';
@@ -54,6 +57,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
   const handleExportData = () => {
     const data = {
       exportDate: new Date().toISOString(),
+      systemArchitecture: 'Neural Matrix HUD v2.6',
       logs,
       tasks,
     };
@@ -61,7 +65,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `podomoro_telemetry_${todayStr}.json`;
+    a.download = `neural_matrix_telemetry_${todayStr}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -76,32 +80,32 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
 
   return (
     <div className="w-full max-w-3xl mx-auto space-y-5 pb-12">
-      {/* Header Card (Execution Telemetry) */}
-      <div className="bg-white dark:bg-[#141B2D] rounded-2xl p-5 border border-slate-200 dark:border-[#283248] shadow-xs">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-[#283248]">
+      {/* Header Deck (Execution Telemetry) */}
+      <div className="bg-[#050a16] p-5 border-2 border-[#13274f] hud-card">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#13274f]">
           <div>
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#24C789] animate-pulse" />
-              <h2 className="text-xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-                <span>{t.analytics}</span>
-                <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-[#1F2942] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-[#283248]">
-                  TELEMETRY
+              <span className="w-2.5 h-2.5 bg-[#00ff88] animate-ping" />
+              <h2 className="text-lg sm:text-xl font-orbitron font-extrabold text-white flex items-center gap-2 text-glow-cyan">
+                <span>{language === 'id' ? 'TELEMETRI BIO-NEURAL' : 'NEURAL TELEMETRY'}</span>
+                <span className="text-xs font-techmono font-bold px-2 py-0.5 bg-[#02050c] text-[#00f0ff] border border-[#00f0ff]/40">
+                  REAL-TIME MATRIX
                 </span>
               </h2>
             </div>
-            <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-0.5">
-              // REAL-TIME FOCUS EXECUTION METRICS & WORKFLOW STATS
+            <p className="text-xs font-techmono text-slate-400 mt-1">
+              // REAL-TIME FOCUS SYNAPSE METRICS & COGNITIVE LOGS
             </p>
           </div>
 
           <div className="flex items-center gap-2">
             <button
               onClick={handleExportData}
-              className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#1F2942] hover:bg-slate-200 dark:hover:bg-[#283554] text-slate-700 dark:text-slate-200 text-xs font-mono font-bold flex items-center gap-1.5 transition-colors border border-slate-200 dark:border-[#283248] cursor-pointer"
+              className="px-3.5 py-1.5 bg-[#02050c] hover:bg-[#13274f] text-[#00f0ff] hover:text-white text-xs font-techmono font-bold flex items-center gap-1.5 transition-all border border-[#00f0ff]/40 shadow-[0_0_10px_rgba(0,240,255,0.2)] cursor-pointer hud-chamfer-btn"
               title={t.exportData}
             >
-              <Download className="w-3.5 h-3.5 text-[#FF6D5A]" />
-              <span>{t.exportData} (.json)</span>
+              <Download className="w-3.5 h-3.5 text-[#00f0ff]" />
+              <span>DUMP LOGS (.json)</span>
             </button>
           </div>
         </div>
@@ -109,103 +113,103 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
         {/* 4-Grid Key Metrics */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
           {/* Today Focus */}
-          <div className="p-3.5 rounded-xl bg-[#FF6D5A]/10 border border-[#FF6D5A]/25">
-            <div className="flex items-center justify-between text-[#FF6D5A] mb-1">
-              <span className="text-xs font-mono font-bold uppercase">{t.todayFocus}</span>
-              <Clock className="w-4 h-4" />
+          <div className="p-3.5 bg-[#02050c] border border-[#00f0ff]/40 shadow-[0_0_15px_rgba(0,240,255,0.1)]">
+            <div className="flex items-center justify-between text-[#00f0ff] mb-1">
+              <span className="text-[10px] font-techmono font-bold uppercase">TODAY FOCUS</span>
+              <Clock className="w-4 h-4 text-[#00f0ff]" />
             </div>
-            <div className="text-xl font-mono font-black text-slate-900 dark:text-white">
-              {todayFocusMinutes} <span className="text-xs font-normal text-slate-400 font-sans">m</span>
+            <div className="text-xl font-orbitron font-black text-white">
+              {todayFocusMinutes} <span className="text-xs font-normal text-slate-400 font-techmono">min</span>
             </div>
-            <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">
-              {todaySessionsCount} {t.session} Nodes
+            <div className="text-[10px] font-techmono text-slate-400 mt-0.5">
+              {todaySessionsCount} SYNAPSES
             </div>
           </div>
 
           {/* Streak */}
-          <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/25">
-            <div className="flex items-center justify-between text-amber-500 mb-1">
-              <span className="text-xs font-mono font-bold uppercase">{t.streak}</span>
-              <Flame className="w-4 h-4 fill-amber-500" />
+          <div className="p-3.5 bg-[#02050c] border border-[#ffaa00]/40 shadow-[0_0_15px_rgba(255,170,0,0.1)]">
+            <div className="flex items-center justify-between text-[#ffaa00] mb-1">
+              <span className="text-[10px] font-techmono font-bold uppercase">STREAK LOCK</span>
+              <Flame className="w-4 h-4 text-[#ffaa00]" />
             </div>
-            <div className="text-xl font-mono font-black text-slate-900 dark:text-white">
-              {streak} <span className="text-xs font-normal text-slate-400 font-sans">hari</span>
+            <div className="text-xl font-orbitron font-black text-white">
+              {streak} <span className="text-xs font-normal text-slate-400 font-techmono">DAYS</span>
             </div>
-            <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">
-              🔥 ACTIVE STREAK
+            <div className="text-[10px] font-techmono text-[#ffaa00] mt-0.5">
+              ACTIVE MATRIX
             </div>
           </div>
 
           {/* Total Focus Time */}
-          <div className="p-3.5 rounded-xl bg-[#7E5BEF]/10 border border-[#7E5BEF]/25">
-            <div className="flex items-center justify-between text-[#7E5BEF] dark:text-[#a28af7] mb-1">
-              <span className="text-xs font-mono font-bold uppercase">Total Time</span>
-              <Sparkles className="w-4 h-4" />
+          <div className="p-3.5 bg-[#02050c] border border-[#d946ef]/40 shadow-[0_0_15px_rgba(217,70,239,0.1)]">
+            <div className="flex items-center justify-between text-[#d946ef] mb-1">
+              <span className="text-[10px] font-techmono font-bold uppercase">TOTAL TIME</span>
+              <Zap className="w-4 h-4 text-[#d946ef]" />
             </div>
-            <div className="text-xl font-mono font-black text-slate-900 dark:text-white">
-              {totalFocusHours} <span className="text-xs font-normal text-slate-400 font-sans">jam</span>
+            <div className="text-xl font-orbitron font-black text-white">
+              {totalFocusHours} <span className="text-xs font-normal text-slate-400 font-techmono">hrs</span>
             </div>
-            <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">
-              {pomodoroLogs.length} total cycles
+            <div className="text-[10px] font-techmono text-slate-400 mt-0.5">
+              {pomodoroLogs.length} TOTAL CYCLES
             </div>
           </div>
 
           {/* Completed Tasks */}
-          <div className="p-3.5 rounded-xl bg-[#24C789]/10 border border-[#24C789]/25">
-            <div className="flex items-center justify-between text-[#24C789] mb-1">
-              <span className="text-xs font-mono font-bold uppercase">{t.summaryDone}</span>
-              <CheckCircle2 className="w-4 h-4" />
+          <div className="p-3.5 bg-[#02050c] border border-[#00ff88]/40 shadow-[0_0_15px_rgba(0,255,136,0.1)]">
+            <div className="flex items-center justify-between text-[#00ff88] mb-1">
+              <span className="text-[10px] font-techmono font-bold uppercase">RESOLVED NODES</span>
+              <CheckCircle2 className="w-4 h-4 text-[#00ff88]" />
             </div>
-            <div className="text-xl font-mono font-black text-slate-900 dark:text-white">
-              {totalCompletedTasks} <span className="text-xs font-normal text-slate-400 font-sans">nodes</span>
+            <div className="text-xl font-orbitron font-black text-white">
+              {totalCompletedTasks} <span className="text-xs font-normal text-slate-400 font-techmono">NODES</span>
             </div>
-            <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">
-              dari {tasks.length} total queue
+            <div className="text-[10px] font-techmono text-[#00ff88] mt-0.5">
+              OF {tasks.length} QUEUED
             </div>
           </div>
         </div>
       </div>
 
       {/* Interactive Bar Chart Section */}
-      <div className="bg-white dark:bg-[#141B2D] rounded-2xl p-5 border border-slate-200 dark:border-[#283248] shadow-xs">
+      <div className="bg-[#050a16] p-5 border-2 border-[#13274f] hud-card">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
           <div>
-            <h3 className="font-black text-base text-slate-900 dark:text-white flex items-center gap-2">
-              <Activity className="w-4 h-4 text-[#FF6D5A]" />
-              <span>{t.weeklyChart}</span>
+            <h3 className="font-orbitron font-bold text-sm text-[#00f0ff] flex items-center gap-2">
+              <Activity className="w-4 h-4 text-[#00f0ff]" />
+              <span>[ SYNAPTIC_CHRONO_HISTOGRAM ]</span>
             </h3>
-            <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-0.5">
-              // DAILY EXECUTION DURATION IN MINUTES
+            <p className="text-xs font-techmono text-slate-400 mt-0.5">
+              // DAILY COGNITIVE ACTIVATION DURATION IN MINUTES
             </p>
           </div>
 
-          <div className="flex items-center gap-1 bg-slate-100 dark:bg-[#0E1322] p-1 rounded-xl text-xs font-mono font-semibold border border-slate-200 dark:border-[#283248]">
+          <div className="flex items-center gap-1 bg-[#02050c] p-1 border border-[#13274f] text-xs font-techmono font-bold">
             <button
               onClick={() => setTimeRange(7)}
-              className={`px-2.5 py-1 rounded-lg transition-colors cursor-pointer ${
+              className={`px-2.5 py-1 transition-all cursor-pointer hud-chamfer-btn ${
                 timeRange === 7
-                  ? 'bg-white dark:bg-[#1F2942] text-[#FF6D5A] shadow-xs ring-1 ring-black/5 dark:ring-white/10'
-                  : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-[#00f0ff] text-[#02050c] shadow-[0_0_10px_rgba(0,240,255,0.4)]'
+                  : 'text-slate-400 hover:text-white'
               }`}
             >
               7 D
             </button>
             <button
               onClick={() => setTimeRange(14)}
-              className={`px-2.5 py-1 rounded-lg transition-colors cursor-pointer ${
+              className={`px-2.5 py-1 transition-all cursor-pointer hud-chamfer-btn ${
                 timeRange === 14
-                  ? 'bg-white dark:bg-[#1F2942] text-[#FF6D5A] shadow-xs ring-1 ring-black/5 dark:ring-white/10'
-                  : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-[#00f0ff] text-[#02050c] shadow-[0_0_10px_rgba(0,240,255,0.4)]'
+                  : 'text-slate-400 hover:text-white'
               }`}
             >
               14 D
             </button>
             <button
               onClick={() => setTimeRange(30)}
-              className={`px-2.5 py-1 rounded-lg transition-colors cursor-pointer ${
+              className={`px-2.5 py-1 transition-all cursor-pointer hud-chamfer-btn ${
                 timeRange === 30
-                  ? 'bg-white dark:bg-[#1F2942] text-[#FF6D5A] shadow-xs ring-1 ring-black/5 dark:ring-white/10'
-                  : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-[#00f0ff] text-[#02050c] shadow-[0_0_10px_rgba(0,240,255,0.4)]'
+                  : 'text-slate-400 hover:text-white'
               }`}
             >
               30 D
@@ -214,41 +218,41 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
         </div>
 
         {/* Visual Bar Chart */}
-        <div className="h-56 flex items-end justify-between gap-1.5 sm:gap-3 pt-6 pb-2 px-2 border-b border-slate-100 dark:border-[#283248]">
+        <div className="h-56 flex items-end justify-between gap-1.5 sm:gap-3 pt-6 pb-2 px-2 border-b border-[#13274f] bg-[#02050c]/80">
           {dailyStats.map((item, idx) => {
-            const heightPercent = Math.max(8, Math.round((item.focusMinutes / maxMinutesInChart) * 100));
+            const heightPercent = Math.max(6, Math.round((item.focusMinutes / maxMinutesInChart) * 100));
             const isToday = item.dateString === todayStr;
 
             return (
               <div key={idx} className="flex-1 flex flex-col items-center gap-2 group relative h-full justify-end">
                 {/* Tooltip on hover */}
-                <div className="opacity-0 group-hover:opacity-100 absolute -top-10 bg-[#0E1322] border border-[#283248] text-white text-[10px] font-mono font-bold py-1 px-2 rounded-lg shadow-xl pointer-events-none transition-opacity whitespace-nowrap z-20">
-                  {item.focusMinutes}m • {item.completedSessions} sessions ({item.dateString})
+                <div className="opacity-0 group-hover:opacity-100 absolute -top-10 bg-[#02050c] border border-[#00f0ff] text-[#00f0ff] text-[10px] font-techmono font-bold py-1 px-2 shadow-[0_0_15px_rgba(0,240,255,0.3)] pointer-events-none transition-opacity whitespace-nowrap z-20">
+                  {item.focusMinutes}m • {item.completedSessions} SYN ({item.dateString})
                 </div>
 
                 {/* Bar Value text if > 0 */}
                 {item.focusMinutes > 0 && (
-                  <span className="text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400 mb-0.5">
+                  <span className="text-[10px] font-techmono font-bold text-[#00f0ff] mb-0.5">
                     {item.focusMinutes}m
                   </span>
                 )}
 
-                {/* Animated Bar */}
+                {/* Animated Sci-Fi Bar */}
                 <div
                   style={{ height: `${heightPercent}%` }}
-                  className={`w-full max-w-[36px] rounded-t-xl transition-all duration-500 ${
+                  className={`w-full max-w-[36px] transition-all duration-500 border-t-2 ${
                     item.focusMinutes > 0
                       ? isToday
-                        ? 'bg-[#FF6D5A] shadow-md shadow-[#FF6D5A]/30'
-                        : 'bg-[#FF6D5A]/50 hover:bg-[#FF6D5A]/80'
-                      : 'bg-slate-100 dark:bg-[#1F2942]'
+                        ? 'bg-gradient-to-t from-[#00f0ff]/20 to-[#00f0ff] border-[#00f0ff] shadow-[0_0_15px_rgba(0,240,255,0.6)]'
+                        : 'bg-gradient-to-t from-[#00ff88]/20 to-[#00ff88]/80 border-[#00ff88] shadow-[0_0_10px_rgba(0,255,136,0.3)]'
+                      : 'bg-[#050a16] border-[#13274f]'
                   }`}
                 />
 
                 {/* Date Label */}
                 <span
-                  className={`text-[10px] font-mono truncate w-full text-center ${
-                    isToday ? 'font-bold text-[#FF6D5A]' : 'text-slate-400 dark:text-slate-500'
+                  className={`text-[9px] font-techmono truncate w-full text-center ${
+                    isToday ? 'font-bold text-[#00f0ff]' : 'text-slate-500'
                   }`}
                 >
                   {formatDateLabel(item.dateString)}
@@ -259,13 +263,13 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
         </div>
       </div>
 
-      {/* Session History Log */}
-      <div className="bg-white dark:bg-[#141B2D] rounded-2xl p-5 border border-slate-200 dark:border-[#283248] shadow-xs">
+      {/* Session History Log Console */}
+      <div className="bg-[#050a16] p-5 border-2 border-[#13274f] hud-card">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
-            <Terminal className="w-4 h-4 text-[#7E5BEF]" />
-            <h3 className="font-black text-base text-slate-900 dark:text-white">
-              {t.sessionHistory}
+            <Terminal className="w-4 h-4 text-[#00f0ff]" />
+            <h3 className="font-orbitron font-bold text-sm text-white">
+              [ NEURAL_EXECUTION_AUDIT_LOG ]
             </h3>
           </div>
 
@@ -276,17 +280,17 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
                   onResetLogs();
                 }
               }}
-              className="text-xs font-mono text-rose-500 hover:underline flex items-center gap-1 cursor-pointer"
+              className="text-xs font-techmono text-[#ff2a5f] hover:underline flex items-center gap-1 cursor-pointer"
             >
               <RotateCcw className="w-3 h-3" />
-              <span>{t.resetStats}</span>
+              <span>PURGE LOGS</span>
             </button>
           )}
         </div>
 
         {logs.length === 0 ? (
-          <p className="text-xs font-mono text-slate-500 dark:text-slate-400 text-center py-6">
-            {t.noHistory}
+          <p className="text-xs font-techmono text-slate-500 text-center py-6">
+            // NO TELEMETRY DATA LOGGED. INITIATE FOCUS SESSION TO RECORD.
           </p>
         ) : (
           <div className="space-y-2 max-h-72 overflow-y-auto pr-1 custom-scrollbar">
@@ -299,28 +303,26 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
               return (
                 <div
                   key={log.id}
-                  className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-[#0E1322] border border-slate-200/60 dark:border-[#283248] text-xs"
+                  className="flex items-center justify-between p-2.5 bg-[#02050c] border border-[#13274f] text-xs font-techmono hover:border-[#00f0ff]/50 transition-colors"
                 >
                   <div className="flex items-center gap-2.5">
-                    <span className="text-base">
-                      {log.mode === 'pomodoro' ? '🍅' : log.mode === 'shortBreak' ? '☕' : '🌙'}
-                    </span>
+                    <span className="w-2 h-2 bg-[#00f0ff] rotate-45" />
                     <div>
-                      <p className="font-bold text-slate-900 dark:text-white font-mono">
+                      <p className="font-bold text-white font-chakra text-sm">
                         {log.mode === 'pomodoro'
-                          ? log.taskTitle || t.pomodoro
+                          ? log.taskTitle || 'SYNAPTIC FOCUS'
                           : log.mode === 'shortBreak'
-                          ? t.shortBreak
-                          : t.longBreak}
+                          ? 'RECHARGE'
+                          : 'DEEP CYCLE'}
                       </p>
-                      <p className="text-[10px] font-mono text-slate-400">
-                        {log.dateString} • {timeString}
+                      <p className="text-[10px] font-techmono text-slate-400">
+                        {log.dateString} // {timeString}
                       </p>
                     </div>
                   </div>
 
-                  <span className="px-2 py-0.5 rounded-md bg-[#FF6D5A]/15 text-[#FF6D5A] font-mono font-bold text-[11px] border border-[#FF6D5A]/30">
-                    +{log.durationMinutes}m
+                  <span className="px-2 py-0.5 bg-[#00f0ff]/10 text-[#00f0ff] font-techmono font-bold text-xs border border-[#00f0ff]/40">
+                    +{log.durationMinutes}M
                   </span>
                 </div>
               );
@@ -331,4 +333,5 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
     </div>
   );
 };
+
 

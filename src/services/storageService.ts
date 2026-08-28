@@ -23,6 +23,7 @@ export const defaultSettings: TimerSettings = {
   darkMode: false,
   language: 'id',
   enableBrowserNotifications: false,
+  glitchEffects: true,
 };
 
 const initialSampleTasks: Task[] = [
